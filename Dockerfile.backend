@@ -1,0 +1,15 @@
+# Stage 1: Build JAR
+FROM eclipse-temurin:21-jdk-alpine AS builder
+WORKDIR /app
+COPY backend/pom.xml ./
+COPY backend/mvnw* ./
+COPY backend/src ./src
+RUN apk add --no-cache maven && mvn clean package -DskipTests
+
+# Stage 2: Minimal JRE Runtime
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=builder /app/target/portfolio-backend-1.0.0.jar app.jar
+EXPOSE 8080
+ENV SPRING_PROFILES_ACTIVE=prod
+ENTRYPOINT ["java", "-jar", "app.jar"]
