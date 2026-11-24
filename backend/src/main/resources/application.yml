@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: portfolio-backend
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:h2:mem:portfoliodb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+portfolio:
+  security:
+    jwt-secret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970404E635266556A586E3272357538782F"
+    jwt-expiration-ms: 86400000 # 24 hours
+  admin:
+    initial-username: ${ADMIN_USERNAME:admin}
+    initial-password: ${ADMIN_PASSWORD:Admin@12345}
+    initial-email: ${ADMIN_EMAIL:macharuchith1@gmail.com}
+  cors:
+    allowed-origins:
+      - "http://localhost:3000"
+      - "http://localhost:5173"
+      - "http://localhost:8080"
+      - "https://*.vercel.app"
+      - "https://*.netlify.app"
+      - "https://*.onrender.com"
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
