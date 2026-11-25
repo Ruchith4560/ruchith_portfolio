@@ -18,7 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = '/assets/Ruchith_Mac
   useEffect(() => {
     const handleScroll = () => {
       if (!isHome) return;
-      const sections = ['hero', 'about', 'projects', 'experience', 'skills', 'certifications', 'process', 'contact'];
+      const sections = ['hero', 'about', 'projects', 'experience', 'skills', 'achievements', 'certifications', 'coding', 'process', 'contact'];
       const scrollPosition = window.scrollY + 130;
 
       for (const section of sections) {
@@ -44,7 +44,8 @@ export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = '/assets/Ruchith_Mac
     { name: 'Projects', href: '#projects' },
     { name: 'Experience', href: '#experience' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Credentials', href: '#certifications' },
+    { name: 'Achievements', href: '#achievements' },
+    { name: 'Certifications', href: '#certifications' },
     { name: 'Contact', href: '#contact' },
   ];
 

@@ -7,6 +7,7 @@ import {
   Experience as ExperienceType,
   Education as EducationType,
   Certification,
+  Achievement,
   CodingProfile,
 } from '../types/portfolio';
 import { Navbar } from '../components/common/Navbar';
@@ -16,6 +17,8 @@ import { About } from '../components/portfolio/About';
 import { Skills } from '../components/portfolio/Skills';
 import { Projects } from '../components/portfolio/Projects';
 import { Experience } from '../components/portfolio/Experience';
+import { Achievements } from '../components/portfolio/Achievements';
+import { Certifications } from '../components/portfolio/Certifications';
 import { CodingProfiles } from '../components/portfolio/CodingProfiles';
 import { ProcessAndQuote } from '../components/portfolio/ProcessAndQuote';
 import { Contact } from '../components/portfolio/Contact';
@@ -26,6 +29,7 @@ import {
   initialExperiences,
   initialEducation,
   initialCertifications,
+  initialAchievements,
   initialCodingProfiles,
 } from '../data/initialData';
 
@@ -36,6 +40,7 @@ export const HomePage: React.FC = () => {
   const [experiences, setExperiences] = useState<ExperienceType[]>(initialExperiences);
   const [education, setEducation] = useState<EducationType[]>(initialEducation);
   const [certifications, setCertifications] = useState<Certification[]>(initialCertifications);
+  const [achievements, setAchievements] = useState<Achievement[]>(initialAchievements);
   const [codingProfiles, setCodingProfiles] = useState<CodingProfile[]>(initialCodingProfiles);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -49,6 +54,7 @@ export const HomePage: React.FC = () => {
           experienceData,
           educationData,
           certificationsData,
+          achievementsData,
           codingData,
         ] = await Promise.all([
           portfolioApi.getProfile(),
@@ -57,6 +63,7 @@ export const HomePage: React.FC = () => {
           portfolioApi.getExperience(),
           portfolioApi.getEducation(),
           portfolioApi.getCertifications(),
+          portfolioApi.getAchievements(),
           portfolioApi.getCodingProfiles(),
         ]);
 
@@ -66,6 +73,7 @@ export const HomePage: React.FC = () => {
         if (experienceData && experienceData.length > 0) setExperiences(experienceData);
         if (educationData && educationData.length > 0) setEducation(educationData);
         if (certificationsData && certificationsData.length > 0) setCertifications(certificationsData);
+        if (achievementsData && achievementsData.length > 0) setAchievements(achievementsData);
         if (codingData && codingData.length > 0) setCodingProfiles(codingData);
       } catch (err) {
         console.warn('Backend offline or initializing; rendered verified fallback state cleanly.');
@@ -90,7 +98,9 @@ export const HomePage: React.FC = () => {
         <Projects projects={projects} />
         <Experience experiences={experiences} education={education} />
         <Skills skills={skills} />
-        <CodingProfiles profiles={codingProfiles} certifications={certifications} />
+        <Achievements achievements={achievements} />
+        <Certifications certifications={certifications} />
+        <CodingProfiles profiles={codingProfiles} />
         <ProcessAndQuote />
         <Contact profile={profile} />
       </main>

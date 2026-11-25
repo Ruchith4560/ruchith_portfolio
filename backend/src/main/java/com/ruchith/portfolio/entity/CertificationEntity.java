@@ -21,6 +21,9 @@ public class CertificationEntity {
 
     private String credentialUrl;
     private String credentialId;
+    private String imageUrl;
+    private String badge;
+    private String category;
 
     public CertificationEntity() {}
 
@@ -41,4 +44,13 @@ public class CertificationEntity {
 
     public String getCredentialId() { return credentialId; }
     public void setCredentialId(String credentialId) { this.credentialId = credentialId; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+
+    public String getBadge() { return badge; }
+    public void setBadge(String badge) { this.badge = badge; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
 }

@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
 
   const socialItems = [
     { label: 'Email', href: 'mailto:macharuchith1@gmail.com', icon: Mail },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ruchith-macha', icon: Linkedin },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ruchith-macha-504704327/', icon: Linkedin },
     { label: 'GitHub', href: 'https://github.com/Ruchith4560', icon: Github },
     { label: 'LeetCode', href: 'https://leetcode.com/u/macha_ruchith/', icon: Code },
     { label: 'HackerRank', href: 'https://www.hackerrank.com/profile/24eg105q45', icon: Terminal },

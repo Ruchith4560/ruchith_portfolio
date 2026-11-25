@@ -6,5 +6,8 @@ public record CertificationDto(
     String issuingOrganization,
     String issueDate,
     String credentialUrl,
-    String credentialId
+    String credentialId,
+    String imageUrl,
+    String badge,
+    String category
 ) {}

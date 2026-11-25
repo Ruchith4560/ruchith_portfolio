@@ -1,4 +1,4 @@
-import { Profile, Skill, Project, Experience, Education, Certification, CodingProfile } from '../types/portfolio';
+import { Profile, Skill, Project, Experience, Education, Certification, Achievement, CodingProfile } from '../types/portfolio';
 
 export const initialProfile: Profile = {
   fullName: "Ruchith Macha",
@@ -14,7 +14,7 @@ export const initialProfile: Profile = {
   phone: "+91 6305239230",
   location: "Hyderabad, Telangana, India",
   githubUrl: "https://github.com/Ruchith4560",
-  linkedinUrl: "https://www.linkedin.com/in/ruchith-macha",
+  linkedinUrl: "https://www.linkedin.com/in/ruchith-macha-504704327/",
   leetcodeUrl: "https://leetcode.com/u/macha_ruchith/",
   hackerrankUrl: "https://www.hackerrank.com/profile/24eg105q45",
   resumeUrl: "/assets/Ruchith_Macha_Resume.pdf",
@@ -255,7 +255,7 @@ export const initialProjects: Project[] = [
 export const initialExperiences: Experience[] = [
   {
     id: 1,
-    role: "Content Specialist & Lead",
+    role: "Content Specialist & Lead (2026–27)",
     organization: "IEEE Computer Society AU CEG Student Branch",
     type: "Leadership",
     startDate: "Jun 2025",
@@ -263,14 +263,30 @@ export const initialExperiences: Experience[] = [
     isCurrent: true,
     location: "Anurag University, Hyderabad",
     description: [
-      "Author and publish technical architectural breakdowns, software engineering tutorials, and event insights for an active audience of 500+ student members.",
-      "Demystify complex computer science concepts—including distributed systems, full-stack development, and data structures—into engaging, high-impact content.",
-      "Collaborate with branch leadership to curate technical workshops, hackathons, and speaker sessions, maintaining consistent multi-channel communication across LinkedIn and Instagram."
+      "Appointed Content Lead for 2026–27; author and publish technical architectural breakdowns, software engineering tutorials, and event insights for an active audience of 500+ student members.",
+      "Contributed to organizing AHCSSC 2026 at Anurag University, collaborating with IEEE Hyderabad Section technical leaders, Chairs, and student volunteers.",
+      "Collaborate with branch leadership to curate technical workshops, hackathons, and speaker sessions across LinkedIn and Instagram."
     ],
     technologies: ["Technical Writing", "Software Engineering Concepts", "Community Leadership", "Event Strategy"]
   },
   {
     id: 2,
+    role: "MERN Stack Developer Intern",
+    organization: "Alfido Tech",
+    type: "Internship",
+    startDate: "May 2026",
+    endDate: "Jun 2026",
+    isCurrent: false,
+    location: "Remote · Hyderabad",
+    description: [
+      "Selected for the 45-day task-based MERN Stack Developer Internship program (Candidate ID: BS/REG/120097).",
+      "Engineered full-stack workflow automation systems and REST APIs using MongoDB, Express.js, React.js, Node.js, JWT authentication, and Tailwind CSS.",
+      "Delivered multi-stage production full-stack engineering tasks (`mern-full-stack-task-1/2/3`) with optimized database indexing and role-based access control."
+    ],
+    technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "Tailwind CSS"]
+  },
+  {
+    id: 3,
     role: "Event Coordinator & Hospitality Lead",
     organization: "Malai Club",
     type: "Leadership",
@@ -315,11 +331,177 @@ export const initialEducation: Education[] = [
 export const initialCertifications: Certification[] = [
   {
     id: 1,
+    title: "Programming In Java (12-Week Elite Certification)",
+    issuingOrganization: "NPTEL · IIT Kharagpur (SWAYAM)",
+    issueDate: "Jul – Oct 2025",
+    credentialId: "NPTEL25CS110S358206082",
+    imageUrl: "/assets/certs/nptel-java.jpg",
+    badge: "Elite · 78% Score",
+    category: "Core & Backend"
+  },
+  {
+    id: 2,
+    title: "MongoDB Java Developer Path",
+    issuingOrganization: "MongoDB, Inc.",
+    issueDate: "Mar 23, 2026",
+    credentialId: "MDBmng70fu6zt",
+    imageUrl: "/assets/certs/mongodb-java.jpg",
+    badge: "Verified Path",
+    category: "Databases & Backend"
+  },
+  {
+    id: 3,
+    title: "Fundamental Algorithms: Design and Analysis",
+    issuingOrganization: "NPTEL · IIT Kharagpur (SWAYAM)",
+    issueDate: "Jan – Feb 2026",
+    credentialId: "NPTEL26CS42S557304867",
+    imageUrl: "/assets/certs/nptel-algorithms.jpg",
+    badge: "51% Consolidated Score",
+    category: "Algorithms & CS"
+  },
+  {
+    id: 4,
+    title: "JavaScript Essentials 2",
+    issuingOrganization: "Cisco Networking Academy · JS Institute",
+    issueDate: "Mar 24, 2026",
+    imageUrl: "/assets/certs/cisco-js2.jpg",
+    badge: "Cisco NetAcad",
+    category: "Web Development"
+  },
+  {
+    id: 5,
+    title: "JavaScript Essentials 1",
+    issuingOrganization: "Cisco Networking Academy · JS Institute",
+    issueDate: "Mar 24, 2026",
+    imageUrl: "/assets/certs/cisco-js1.jpg",
+    badge: "Cisco NetAcad",
+    category: "Web Development"
+  },
+  {
+    id: 6,
+    title: "CSS Essentials",
+    issuingOrganization: "Cisco Networking Academy · JS Institute",
+    issueDate: "Mar 24, 2026",
+    imageUrl: "/assets/certs/cisco-css.jpg",
+    badge: "Cisco NetAcad",
+    category: "Web Development"
+  },
+  {
+    id: 7,
+    title: "HTML Essentials",
+    issuingOrganization: "Cisco Networking Academy · JS Institute",
+    issueDate: "Mar 17, 2026",
+    imageUrl: "/assets/certs/cisco-html.jpg",
+    badge: "Cisco NetAcad",
+    category: "Web Development"
+  },
+  {
+    id: 8,
     title: "HP Power Lab 2.0 – National Assessment Round 1",
     issuingOrganization: "Unstop / HP",
     issueDate: "Nov 2025",
     credentialId: "5dd72d99-a246-4470-832d-ead05f00e045",
-    credentialUrl: "https://unstop.com/certificate-preview/5dd72d99-a246-4470-832d-ead05f00e045"
+    credentialUrl: "https://unstop.com/certificate-preview/5dd72d99-a246-4470-832d-ead05f00e045",
+    badge: "Assessment",
+    category: "National Assessment"
+  },
+  {
+    id: 9,
+    title: "FIGMANIA UI/UX Design Workshop",
+    issuingOrganization: "Dept. of CSE, Anurag University",
+    issueDate: "Aug 21, 2025",
+    imageUrl: "/assets/certs/figmania-uiux.jpg",
+    badge: "UI/UX Design",
+    category: "Design"
+  }
+];
+
+export const initialAchievements: Achievement[] = [
+  {
+    id: 1,
+    badge: "🎤 Public Speaking · 3,000+ Student Audience",
+    title: "Anurag University Orientation Day 2026 — Keynote & Student Testimonial Speaker",
+    organization: "Anurag University · Kriya Club, IEEE CS & Malai Club",
+    date: "Aug 19, 2026",
+    summary: "Delivered a live keynote and student testimonial speech on stage in front of ~3,000 incoming 2026 batch engineering freshers across Anurag University's Orientation Day, representing Kriya Club alongside two days of community activities with IEEE CS Student Chapter and Malai (AI & ML) Club.",
+    highlights: [
+      "Addressed an auditorium audience of ~3,000 incoming first-year students on Day 2, sharing personal engineering insights, campus leadership lessons, and growth advice.",
+      "Represented Kriya Club on stage while actively coordinating Day 1 onboarding activities for IEEE Computer Society Student Chapter and Malai AI & ML Club.",
+      "Guided incoming students on balancing academics, real-world software engineering projects, and technical community involvement."
+    ],
+    tags: ["Public Speaking", "Kriya Club", "IEEE CS", "Malai Club", "Anurag University"],
+    postUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7495876588392058880/",
+    images: [
+      {
+        url: "/assets/achievements/orientation-speech-6.jpg",
+        caption: "Delivering the Orientation Day keynote & testimonial speech at the Anurag University podium"
+      },
+      {
+        url: "/assets/achievements/orientation-speech-2.jpg",
+        caption: "Addressing the incoming 2026 B.Tech batch on stage"
+      },
+      {
+        url: "/assets/achievements/orientation-speech-1.jpg",
+        caption: "Speaking on stage about student leadership and technical communities"
+      },
+      {
+        url: "/assets/achievements/orientation-speech-5.jpg",
+        caption: "With student coordinators at the B.Tech Orientation Day backdrop"
+      },
+      {
+        url: "/assets/achievements/orientation-speech-4.jpg",
+        caption: "At the Anurag University Vision Board ('Dream It. Write It. Live It.')"
+      },
+      {
+        url: "/assets/achievements/orientation-speech-3.jpg",
+        caption: "Representing Kriya Club during the Orientation Day session"
+      }
+    ]
+  },
+  {
+    id: 2,
+    badge: "🏆 Student Leadership · 500+ Chapter Members",
+    title: "Appointed Content Lead (2026–27) & AHCSSC 2026 Organizer",
+    organization: "IEEE Computer Society Student Chapter, Anurag University",
+    date: "Aug – Oct 2026",
+    summary: "Appointed Content Lead for the IEEE Computer Society Student Chapter (2026–27) and served on the organizing committee for AHCSSC 2026, engaging directly with IEEE Hyderabad Section Chairs and technical leaders.",
+    highlights: [
+      "Selected as Content Lead for 2026–27 to lead technical storytelling, announcements, and community publications for 500+ chapter members.",
+      "Co-organized AHCSSC 2026 at Anurag University, interacting directly with current and former Chairs and Vice Chairs of the IEEE Hyderabad Section.",
+      "Coordinated multi-institution volunteer communications, sessions, and technical outreach."
+    ],
+    tags: ["IEEE Computer Society", "Content Lead", "AHCSSC 2026", "IEEE Hyderabad Section"],
+    postUrl: "https://www.linkedin.com/in/ruchith-macha-504704327/recent-activity/images/",
+    images: [
+      {
+        url: "/assets/achievements/ieee-content-lead.jpg",
+        caption: "Official IEEE Computer Society Content Lead 2026–27 badge and chapter apparel"
+      },
+      {
+        url: "/assets/achievements/ahcssc-2026.jpg",
+        caption: "With IEEE Hyderabad Section leadership during AHCSSC 2026 at Anurag University"
+      }
+    ]
+  },
+  {
+    id: 3,
+    badge: "💼 Industry Selection · MERN Stack",
+    title: "MERN Stack Developer Intern Offer — Alfido Tech",
+    organization: "Alfido Tech · Hyderabad",
+    date: "May 10, 2026",
+    summary: "Selected for a 45-day task-based MERN Stack Developer Internship at Alfido Tech (Candidate ID: BS/REG/120097), building production-grade full-stack applications and RESTful architectures.",
+    highlights: [
+      "Selected for the MERN Stack Developer Intern track based on full-stack technical competence and portfolio projects.",
+      "Completed task-based full-stack modules using MongoDB, Express.js, React.js, Node.js, JWT, and Tailwind CSS."
+    ],
+    tags: ["MERN Stack", "Internship Offer", "Full-Stack Engineering", "Alfido Tech"],
+    postUrl: "https://www.linkedin.com/in/ruchith-macha-504704327/recent-activity/documents/",
+    images: [
+      {
+        url: "/assets/certs/alfido-offer-1.jpg",
+        caption: "Alfido Tech MERN Stack Developer Internship Offer Letter (Candidate ID: BS/REG/120097)"
+      }
+    ]
   }
 ];
 

@@ -186,7 +186,17 @@ public class PortfolioService {
     @Transactional(readOnly = true)
     public List<CertificationDto> getAllCertifications() {
         return certificationRepository.findAll().stream()
-                .map(c -> new CertificationDto(c.getId(), c.getTitle(), c.getIssuingOrganization(), c.getIssueDate(), c.getCredentialUrl(), c.getCredentialId()))
+                .map(c -> new CertificationDto(
+                        c.getId(),
+                        c.getTitle(),
+                        c.getIssuingOrganization(),
+                        c.getIssueDate(),
+                        c.getCredentialUrl(),
+                        c.getCredentialId(),
+                        c.getImageUrl(),
+                        c.getBadge(),
+                        c.getCategory()
+                ))
                 .collect(Collectors.toList());
     }
 

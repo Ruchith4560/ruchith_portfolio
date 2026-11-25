@@ -92,6 +92,27 @@ export interface Certification {
   issueDate: string;
   credentialUrl?: string;
   credentialId?: string;
+  imageUrl?: string;
+  badge?: string;
+  category?: string;
+}
+
+export interface AchievementMedia {
+  url: string;
+  caption: string;
+}
+
+export interface Achievement {
+  id: number;
+  badge: string;
+  title: string;
+  organization: string;
+  date: string;
+  summary: string;
+  highlights: string[];
+  tags: string[];
+  postUrl?: string;
+  images: AchievementMedia[];
 }
 
 export interface CodingProfile {

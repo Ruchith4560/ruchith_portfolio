@@ -6,6 +6,7 @@ import {
   Experience,
   Education,
   Certification,
+  Achievement,
   CodingProfile,
   ContactMessage,
   DashboardStats
@@ -17,6 +18,7 @@ import {
   initialExperiences,
   initialEducation,
   initialCertifications,
+  initialAchievements,
   initialCodingProfiles
 } from '../data/initialData';
 
@@ -41,14 +43,15 @@ client.interceptors.request.use((config) => {
 
 // Central local storage cache keys for dynamic offline/standalone fallback mode
 const CACHE_KEYS = {
-  profile: 'portfolio_dyn_profile',
-  skills: 'portfolio_dyn_skills',
-  projects: 'portfolio_dyn_projects',
-  experiences: 'portfolio_dyn_experiences',
-  education: 'portfolio_dyn_education',
-  certifications: 'portfolio_dyn_certifications',
-  codingProfiles: 'portfolio_dyn_coding_profiles',
-  messages: 'portfolio_dyn_messages',
+  profile: 'portfolio_dyn_profile_v2',
+  skills: 'portfolio_dyn_skills_v2',
+  projects: 'portfolio_dyn_projects_v2',
+  experiences: 'portfolio_dyn_experiences_v2',
+  education: 'portfolio_dyn_education_v2',
+  certifications: 'portfolio_dyn_certifications_v2',
+  achievements: 'portfolio_dyn_achievements_v2',
+  codingProfiles: 'portfolio_dyn_coding_profiles_v2',
+  messages: 'portfolio_dyn_messages_v2',
 };
 
 const getCachedOrInit = <T>(key: string, defaultVal: T): T => {
@@ -138,6 +141,16 @@ export const portfolioApi = {
       return res.data;
     } catch {
       return getCachedOrInit(CACHE_KEYS.certifications, initialCertifications);
+    }
+  },
+
+  async getAchievements(): Promise<Achievement[]> {
+    try {
+      const res = await client.get<Achievement[]>('/achievements');
+      setCached(CACHE_KEYS.achievements, res.data);
+      return res.data;
+    } catch {
+      return getCachedOrInit(CACHE_KEYS.achievements, initialAchievements);
     }
   },
 

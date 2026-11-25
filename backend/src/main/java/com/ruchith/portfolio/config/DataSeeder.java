@@ -87,7 +87,7 @@ public class DataSeeder implements CommandLineRunner {
         p.setPhone("+91 6305239230");
         p.setLocation("Hyderabad, Telangana, India");
         p.setGithubUrl("https://github.com/Ruchith4560");
-        p.setLinkedinUrl("https://www.linkedin.com/in/ruchith-macha");
+        p.setLinkedinUrl("https://www.linkedin.com/in/ruchith-macha-504704327/");
         p.setLeetcodeUrl("https://leetcode.com/u/macha_ruchith/");
         p.setHackerrankUrl("https://www.hackerrank.com/profile/24eg105q45");
         p.setResumeUrl("/assets/Ruchith_Macha_Resume.pdf");
@@ -279,28 +279,40 @@ public class DataSeeder implements CommandLineRunner {
 
     private void seedExperiences() {
         ExperienceEntity e1 = new ExperienceEntity();
-        e1.setRole("Content Specialist & Lead");
+        e1.setRole("Content Specialist & Lead (2026–27)");
         e1.setOrganization("IEEE Computer Society AU CEG Student Branch");
         e1.setType("Leadership");
         e1.setStartDate("Jun 2025");
         e1.setEndDate("Present");
         e1.setCurrent(true);
         e1.setLocation("Anurag University, Hyderabad");
-        e1.setDescription("Author and publish technical architectural breakdowns, software engineering tutorials, and event insights for an active audience of 500+ student members.\nDemystify complex computer science concepts—including distributed systems, full-stack development, and data structures—into engaging, high-impact content.\nCollaborate with branch leadership to curate technical workshops, hackathons, and speaker sessions.");
+        e1.setDescription("Appointed Content Lead for 2026–27; author and publish technical architectural breakdowns, software engineering tutorials, and event insights for an active audience of 500+ student members.\nContributed to organizing AHCSSC 2026 at Anurag University, collaborating with IEEE Hyderabad Section technical leaders, Chairs, and student volunteers.\nCollaborate with branch leadership to curate technical workshops, hackathons, and speaker sessions.");
         e1.setTechnologies("Technical Writing,Software Engineering Concepts,Community Leadership,Event Strategy");
         experienceRepository.save(e1);
 
         ExperienceEntity e2 = new ExperienceEntity();
-        e2.setRole("Event Coordinator & Hospitality Lead");
-        e2.setOrganization("Malai Club");
-        e2.setType("Leadership");
-        e2.setStartDate("Jun 2025");
-        e2.setEndDate("Present");
-        e2.setCurrent(true);
-        e2.setLocation("Anurag University, Hyderabad");
-        e2.setDescription("Direct end-to-end logistics, schedule management, and hospitality operations for institutional cultural and technical events hosting 100+ attendees.\nLiaise with external guests, faculty coordinators, and student teams to ensure punctual, seamless event execution under tight timelines.\nHone cross-functional stakeholder collaboration, critical crisis management, and budget tracking.");
-        e2.setTechnologies("Operations Management,Cross-Functional Collaboration,Public Relations,Crisis Management");
+        e2.setRole("MERN Stack Developer Intern");
+        e2.setOrganization("Alfido Tech");
+        e2.setType("Internship");
+        e2.setStartDate("May 2026");
+        e2.setEndDate("Jun 2026");
+        e2.setCurrent(false);
+        e2.setLocation("Remote · Hyderabad");
+        e2.setDescription("Selected for the 45-day task-based MERN Stack Developer Internship program (Candidate ID: BS/REG/120097).\nEngineered full-stack workflow automation systems and REST APIs using MongoDB, Express.js, React.js, Node.js, JWT authentication, and Tailwind CSS.\nDelivered multi-stage production full-stack engineering tasks with optimized database indexing and role-based access control.");
+        e2.setTechnologies("MongoDB,Express.js,React.js,Node.js,JWT,Tailwind CSS");
         experienceRepository.save(e2);
+
+        ExperienceEntity e3 = new ExperienceEntity();
+        e3.setRole("Event Coordinator & Hospitality Lead");
+        e3.setOrganization("Malai Club");
+        e3.setType("Leadership");
+        e3.setStartDate("Jun 2025");
+        e3.setEndDate("Present");
+        e3.setCurrent(true);
+        e3.setLocation("Anurag University, Hyderabad");
+        e3.setDescription("Direct end-to-end logistics, schedule management, and hospitality operations for institutional cultural and technical events hosting 100+ attendees.\nLiaise with external guests, faculty coordinators, and student teams to ensure punctual, seamless event execution under tight timelines.\nHone cross-functional stakeholder collaboration, critical crisis management, and budget tracking.");
+        e3.setTechnologies("Operations Management,Cross-Functional Collaboration,Public Relations,Crisis Management");
+        experienceRepository.save(e3);
     }
 
     private void seedEducation() {
@@ -316,14 +328,29 @@ public class DataSeeder implements CommandLineRunner {
         educationRepository.save(edu);
     }
 
+    private void saveCert(String title, String issuer, String date, String id, String url, String imageUrl, String badge, String category) {
+        CertificationEntity c = new CertificationEntity();
+        c.setTitle(title);
+        c.setIssuingOrganization(issuer);
+        c.setIssueDate(date);
+        c.setCredentialId(id);
+        c.setCredentialUrl(url);
+        c.setImageUrl(imageUrl);
+        c.setBadge(badge);
+        c.setCategory(category);
+        certificationRepository.save(c);
+    }
+
     private void seedCertifications() {
-        CertificationEntity cert = new CertificationEntity();
-        cert.setTitle("HP Power Lab 2.0 – National Assessment Round 1");
-        cert.setIssuingOrganization("Unstop / HP");
-        cert.setIssueDate("Nov 2025");
-        cert.setCredentialId("5dd72d99-a246-4470-832d-ead05f00e045");
-        cert.setCredentialUrl("https://unstop.com/certificate-preview/5dd72d99-a246-4470-832d-ead05f00e045");
-        certificationRepository.save(cert);
+        saveCert("Programming In Java (12-Week Elite Certification)", "NPTEL · IIT Kharagpur (SWAYAM)", "Jul – Oct 2025", "NPTEL25CS110S358206082", null, "/assets/certs/nptel-java.jpg", "Elite · 78% Score", "Core & Backend");
+        saveCert("MongoDB Java Developer Path", "MongoDB, Inc.", "Mar 23, 2026", "MDBmng70fu6zt", null, "/assets/certs/mongodb-java.jpg", "Verified Path", "Databases & Backend");
+        saveCert("Fundamental Algorithms: Design and Analysis", "NPTEL · IIT Kharagpur (SWAYAM)", "Jan – Feb 2026", "NPTEL26CS42S557304867", null, "/assets/certs/nptel-algorithms.jpg", "51% Consolidated Score", "Algorithms & CS");
+        saveCert("JavaScript Essentials 2", "Cisco Networking Academy · JS Institute", "Mar 24, 2026", null, null, "/assets/certs/cisco-js2.jpg", "Cisco NetAcad", "Web Development");
+        saveCert("JavaScript Essentials 1", "Cisco Networking Academy · JS Institute", "Mar 24, 2026", null, null, "/assets/certs/cisco-js1.jpg", "Cisco NetAcad", "Web Development");
+        saveCert("CSS Essentials", "Cisco Networking Academy · JS Institute", "Mar 24, 2026", null, null, "/assets/certs/cisco-css.jpg", "Cisco NetAcad", "Web Development");
+        saveCert("HTML Essentials", "Cisco Networking Academy · JS Institute", "Mar 17, 2026", null, null, "/assets/certs/cisco-html.jpg", "Cisco NetAcad", "Web Development");
+        saveCert("HP Power Lab 2.0 – National Assessment Round 1", "Unstop / HP", "Nov 2025", "5dd72d99-a246-4470-832d-ead05f00e045", "https://unstop.com/certificate-preview/5dd72d99-a246-4470-832d-ead05f00e045", null, "Assessment", "National Assessment");
+        saveCert("FIGMANIA UI/UX Design Workshop", "Dept. of CSE, Anurag University", "Aug 21, 2025", null, null, "/assets/certs/figmania-uiux.jpg", "UI/UX Design", "Design");
     }
 
     private void seedCodingProfiles() {
