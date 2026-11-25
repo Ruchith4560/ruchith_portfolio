@@ -16,9 +16,8 @@ import { About } from '../components/portfolio/About';
 import { Skills } from '../components/portfolio/Skills';
 import { Projects } from '../components/portfolio/Projects';
 import { Experience } from '../components/portfolio/Experience';
-import { Education } from '../components/portfolio/Education';
 import { CodingProfiles } from '../components/portfolio/CodingProfiles';
-import { ResumeSection } from '../components/portfolio/ResumeSection';
+import { ProcessAndQuote } from '../components/portfolio/ProcessAndQuote';
 import { Contact } from '../components/portfolio/Contact';
 import {
   initialProfile,
@@ -79,21 +78,20 @@ export const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] dark:bg-[#0a0a0c] bg-white text-slate-900 dark:text-[#f4f4f7] selection:bg-rose-600 selection:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-white dark:bg-[#080808] text-slate-900 dark:text-white selection:bg-[#F59E0B] selection:text-black transition-colors duration-300">
       {loading && (
-        <div className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-600 via-rose-400 to-rose-600 animate-pulse z-50"></div>
+        <div className="fixed top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#78350F] via-[#F59E0B] to-[#78350F] animate-pulse z-50"></div>
       )}
       <Navbar resumeUrl={profile.resumeUrl} />
       
       <main>
         <Hero profile={profile} />
         <About profile={profile} />
-        <Skills skills={skills} />
         <Projects projects={projects} />
-        <Experience experiences={experiences} />
-        <Education education={education} certifications={certifications} />
-        <CodingProfiles profiles={codingProfiles} />
-        <ResumeSection resumeUrl={profile.resumeUrl} />
+        <Experience experiences={experiences} education={education} />
+        <Skills skills={skills} />
+        <CodingProfiles profiles={codingProfiles} certifications={certifications} />
+        <ProcessAndQuote />
         <Contact profile={profile} />
       </main>
 

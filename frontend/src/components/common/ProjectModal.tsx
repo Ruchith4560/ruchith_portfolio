@@ -1,6 +1,16 @@
 import React, { useEffect } from 'react';
 import { Project } from '../../types/portfolio';
-import { X, ExternalLink, Github, CheckCircle2, AlertCircle, Lightbulb, Cpu, Layers } from 'lucide-react';
+import {
+  X,
+  ArrowLeft,
+  ExternalLink,
+  Github,
+  CheckCircle2,
+  AlertCircle,
+  Lightbulb,
+  Cpu,
+  Layers,
+} from 'lucide-react';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -27,49 +37,72 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   const caseStudy = project.caseStudy || {};
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
+    <div
+      className="fixed inset-0 z-50 bg-[#080808]/95 backdrop-blur-xl overflow-y-auto animate-fade-in text-white"
+      onClick={onClose}
+    >
+      {/* Sticky Top Navigation Bar */}
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] bg-[#0f0f13] dark:bg-[#0f0f13] bg-white border border-rose-950/40 dark:border-rose-950/40 border-slate-200 rounded-2xl shadow-2xl overflow-y-auto text-slate-800 dark:text-slate-100"
+        className="sticky top-0 z-20 bg-[#080808]/90 backdrop-blur-md border-b border-[#292929] px-4 sm:px-8 h-16 flex items-center justify-between"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header Banner */}
-        <div className="relative p-6 sm:p-8 bg-gradient-to-r from-rose-950/40 via-neutral-900 to-black dark:from-rose-950/40 dark:via-neutral-900 dark:to-black border-b border-rose-900/30">
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="absolute top-6 right-6 p-2 rounded-full bg-neutral-800/80 text-slate-300 hover:text-white hover:bg-rose-600 transition-all cursor-pointer"
-          >
-            <X size={20} />
-          </button>
+        <button
+          onClick={onClose}
+          className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#292929] hover:border-[#F59E0B] text-xs font-medium text-[#A0A0A0] hover:text-white transition-colors cursor-pointer"
+        >
+          <ArrowLeft size={14} className="text-[#F59E0B]" />
+          <span>Back to projects</span>
+        </button>
 
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-rose-600 text-white">
+        <span className="hidden sm:block font-display text-base uppercase tracking-wider text-white truncate max-w-md">
+          {project.title}
+        </span>
+
+        <button
+          onClick={onClose}
+          aria-label="Close modal"
+          className="w-9 h-9 rounded-full bg-[#111111] border border-[#292929] hover:border-[#F59E0B] text-[#A0A0A0] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      {/* Main Content Container */}
+      <div
+        className="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-10"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Hero Header */}
+        <div className="space-y-5 pb-8 border-b border-[#292929]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F59E0B] text-black">
               {project.category}
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-mono text-rose-400 bg-rose-950/50 border border-rose-800/40">
+            <span className="px-3 py-1 rounded-full text-xs font-mono text-[#F59E0B] bg-[#F59E0B]/10 border border-[#F59E0B]/30">
               Verified Implementation
             </span>
           </div>
 
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-wide">
+          <h2 className="font-display text-3xl sm:text-5xl uppercase tracking-wide text-white leading-tight">
             {project.title}
           </h2>
+
           {project.subtitle && (
-            <p className="mt-1 text-sm sm:text-base text-rose-400/90 font-medium">
+            <p className="text-base sm:text-lg text-[#A0A0A0] font-medium max-w-3xl">
               {project.subtitle}
             </p>
           )}
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap gap-3 mt-6">
+          <div className="flex flex-wrap gap-3 pt-2">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-[#111111] border border-[#292929] hover:border-[#F59E0B] text-white text-xs sm:text-sm font-semibold transition-all"
               >
-                <Github size={15} />
+                <Github size={16} className="text-[#F59E0B]" />
                 <span>View Source Code</span>
               </a>
             )}
@@ -78,116 +111,132 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold uppercase tracking-wider shadow transition-colors"
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-black text-xs sm:text-sm font-bold transition-all"
               >
-                <ExternalLink size={15} />
-                <span>Open Live Deployment</span>
+                <ExternalLink size={16} />
+                <span>Open Live Demo</span>
               </a>
             )}
           </div>
         </div>
 
-        {/* Content Body */}
-        <div className="p-6 sm:p-8 space-y-8">
-          {/* Overview */}
-          <div>
-            <h3 className="flex items-center space-x-2 text-sm font-mono uppercase tracking-widest text-rose-500 font-bold mb-2">
-              <Layers size={16} />
-              <span>Project Overview</span>
-            </h3>
-            <p className="text-sm sm:text-base text-slate-300 dark:text-slate-300 text-slate-700 leading-relaxed">
-              {caseStudy.overview || project.shortDescription}
-            </p>
-          </div>
-
-          {/* Problem vs Solution Split */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-xl bg-neutral-900/60 dark:bg-neutral-900/60 bg-slate-50 border border-neutral-800 dark:border-neutral-800 border-slate-200">
-              <h4 className="flex items-center space-x-2 text-sm font-bold text-amber-500 mb-3">
-                <AlertCircle size={17} />
-                <span>The Problem Statement</span>
-              </h4>
-              <p className="text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
-                {caseStudy.problemStatement || "Manual delays, high latency, and lack of real-time visibility caused severe operational bottlenecks."}
-              </p>
-            </div>
-            <div className="p-5 rounded-xl bg-neutral-900/60 dark:bg-neutral-900/60 bg-slate-50 border border-rose-950/40 dark:border-rose-950/40 border-slate-200">
-              <h4 className="flex items-center space-x-2 text-sm font-bold text-rose-500 mb-3">
-                <Lightbulb size={17} />
-                <span>Engineered Solution</span>
-              </h4>
-              <p className="text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
-                {caseStudy.solution || "Architected an optimized full-stack system with asynchronous APIs, caching, and clean schema constraints."}
-              </p>
-            </div>
-          </div>
-
-          {/* Key Features */}
-          {caseStudy.keyFeatures && caseStudy.keyFeatures.length > 0 && (
-            <div>
-              <h3 className="flex items-center space-x-2 text-sm font-mono uppercase tracking-widest text-rose-500 font-bold mb-3">
-                <CheckCircle2 size={16} />
-                <span>Key Engineered Features</span>
+        {/* 2-Column Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Left Narrative Sections */}
+          <div className="lg:col-span-8 space-y-8">
+            <div className="p-6 rounded-2xl bg-[#111111] border border-[#292929] space-y-3">
+              <h3 className="flex items-center space-x-2 font-display text-lg uppercase tracking-wider text-[#F59E0B]">
+                <Layers size={18} />
+                <span>Overview</span>
               </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {caseStudy.keyFeatures.map((feat, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start space-x-3 p-3 rounded-lg bg-neutral-900/40 dark:bg-neutral-900/40 bg-slate-50 border border-neutral-800/60"
-                  >
-                    <span className="text-rose-500 font-bold text-xs mt-0.5">•</span>
-                    <span className="text-xs sm:text-sm text-slate-300 dark:text-slate-300 text-slate-700">
-                      {feat}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Architecture & Tech Stack */}
-          <div>
-            <h3 className="flex items-center space-x-2 text-sm font-mono uppercase tracking-widest text-rose-500 font-bold mb-3">
-              <Cpu size={16} />
-              <span>Architecture & Stack</span>
-            </h3>
-            {caseStudy.architecture && (
-              <p className="text-sm text-slate-300 dark:text-slate-300 text-slate-600 mb-4 leading-relaxed">
-                {caseStudy.architecture}
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                {caseStudy.overview || project.shortDescription}
               </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="p-6 rounded-2xl bg-[#111111] border border-[#292929] space-y-3">
+                <h4 className="flex items-center space-x-2 font-display text-base uppercase tracking-wider text-amber-400">
+                  <AlertCircle size={17} />
+                  <span>Problem Statement</span>
+                </h4>
+                <p className="text-sm text-[#A0A0A0] leading-relaxed">
+                  {caseStudy.problemStatement || 'Eliminating manual bottlenecks and improving real-time operational efficiency.'}
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-[#111111] border border-[#F59E0B]/30 space-y-3">
+                <h4 className="flex items-center space-x-2 font-display text-base uppercase tracking-wider text-[#F59E0B]">
+                  <Lightbulb size={17} />
+                  <span>Proposed Solution</span>
+                </h4>
+                <p className="text-sm text-[#A0A0A0] leading-relaxed">
+                  {caseStudy.solution || 'Engineered a scalable full-stack architecture with async API processing and strict validation.'}
+                </p>
+              </div>
+            </div>
+
+            {caseStudy.keyFeatures && caseStudy.keyFeatures.length > 0 && (
+              <div className="p-6 rounded-2xl bg-[#111111] border border-[#292929] space-y-4">
+                <h3 className="flex items-center space-x-2 font-display text-lg uppercase tracking-wider text-[#F59E0B]">
+                  <CheckCircle2 size={18} />
+                  <span>Key Features</span>
+                </h3>
+                <ul className="space-y-3">
+                  {caseStudy.keyFeatures.map((feat, idx) => (
+                    <li key={idx} className="flex items-start space-x-3 text-sm text-slate-300">
+                      <span className="text-[#F59E0B] font-bold mt-0.5">&#10022;</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
-            <div className="flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-neutral-800/90 dark:bg-neutral-800/90 bg-slate-200 text-rose-400 dark:text-rose-400 text-slate-800 border border-neutral-700/50"
-                >
-                  {tech}
-                </span>
-              ))}
+
+            {(caseStudy.challenges || caseStudy.lessonsLearned) && (
+              <div className="p-6 rounded-2xl bg-[#111111] border border-[#292929] space-y-3">
+                <h3 className="font-display text-lg uppercase tracking-wider text-white">
+                  Technical Challenges &amp; Lessons Learned
+                </h3>
+                {caseStudy.challenges && (
+                  <p className="text-sm text-[#A0A0A0] leading-relaxed">
+                    <strong className="text-[#F59E0B]">Challenge: </strong>
+                    {caseStudy.challenges}
+                  </p>
+                )}
+                {caseStudy.lessonsLearned && (
+                  <p className="text-sm text-[#A0A0A0] leading-relaxed">
+                    <strong className="text-[#F59E0B]">Takeaway: </strong>
+                    {caseStudy.lessonsLearned}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Right Sticky Metadata Cards */}
+          <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            <div className="p-6 rounded-2xl bg-[#111111] border border-[#292929] space-y-4">
+              <h3 className="font-display text-base uppercase tracking-wider text-white border-b border-[#292929] pb-3">
+                Project Info
+              </h3>
+              <div className="space-y-3 text-xs font-mono">
+                <div>
+                  <span className="text-[#A0A0A0] block uppercase">Category</span>
+                  <span className="text-[#F59E0B] font-semibold">{project.category}</span>
+                </div>
+                <div>
+                  <span className="text-[#A0A0A0] block uppercase">Author</span>
+                  <span className="text-white">Ruchith Macha</span>
+                </div>
+                <div>
+                  <span className="text-[#A0A0A0] block uppercase">Architecture</span>
+                  <span className="text-slate-300 leading-relaxed block mt-1">
+                    {caseStudy.architecture || 'Modular REST API + SPA Frontend'}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-[#111111] border border-[#292929] space-y-4">
+              <h3 className="flex items-center space-x-2 font-display text-base uppercase tracking-wider text-white border-b border-[#292929] pb-3">
+                <Cpu size={16} className="text-[#F59E0B]" />
+                <span>Tech Stack</span>
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-md text-xs font-mono bg-[#080808] text-slate-200 border border-[#292929]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Challenges & Lessons Learned */}
-          {(caseStudy.challenges || caseStudy.lessonsLearned) && (
-            <div className="p-5 rounded-xl bg-gradient-to-br from-neutral-900 to-black dark:from-neutral-900 dark:to-black border border-neutral-800">
-              <h4 className="text-sm font-bold text-white mb-2 font-display">
-                Engineering Challenges & Technical Takeaways
-              </h4>
-              {caseStudy.challenges && (
-                <p className="text-xs sm:text-sm text-slate-400 mb-2">
-                  <span className="font-semibold text-rose-400">Challenge: </span>
-                  {caseStudy.challenges}
-                </p>
-              )}
-              {caseStudy.lessonsLearned && (
-                <p className="text-xs sm:text-sm text-slate-400">
-                  <span className="font-semibold text-rose-400">Takeaway: </span>
-                  {caseStudy.lessonsLearned}
-                </p>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </div>

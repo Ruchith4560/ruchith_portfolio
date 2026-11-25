@@ -1,115 +1,159 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Skill } from '../../types/portfolio';
-import { Code2, Server, Layout, Database, Brain, Wrench, GraduationCap, Check } from 'lucide-react';
+import { Code2, Server, Layout, Database, Brain, Wrench, Layers } from 'lucide-react';
 
 interface SkillsProps {
   skills: Skill[];
 }
 
 export const Skills: React.FC<SkillsProps> = ({ skills }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-
-  const categories = [
-    'All',
-    'Programming Languages',
-    'Backend Development',
-    'Frontend Development',
-    'Databases & Storage',
-    'AI & Machine Learning',
-    'Tools & DevOps',
-    'Core Computer Science',
+  const pillars = [
+    {
+      title: 'Full-Stack Web (Spring Boot & MERN)',
+      desc: 'End-to-end architecture with React, TypeScript, Spring Boot, Node.js, and responsive Tailwind CSS.',
+      icon: Layers,
+    },
+    {
+      title: 'High-Concurrency APIs & Storage',
+      desc: 'Sub-200ms async REST endpoints with Java 21, FastAPI, PostgreSQL, MongoDB, and JWT security.',
+      icon: Server,
+    },
+    {
+      title: 'AI & Machine Learning Systems',
+      desc: 'Applied ML pipelines with Scikit-learn, XGBoost, Pandas, NumPy, and OpenAI API integration.',
+      icon: Brain,
+    },
   ];
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'Programming Languages':
-        return <Code2 size={16} className="text-copper-400" />;
-      case 'Backend Development':
-        return <Server size={16} className="text-copper-400" />;
-      case 'Frontend Development':
-        return <Layout size={16} className="text-copper-400" />;
-      case 'Databases & Storage':
-        return <Database size={16} className="text-copper-400" />;
-      case 'AI & Machine Learning':
-        return <Brain size={16} className="text-copper-400" />;
-      case 'Tools & DevOps':
-        return <Wrench size={16} className="text-copper-400" />;
-      case 'Core Computer Science':
-        return <GraduationCap size={16} className="text-copper-400" />;
-      default:
-        return <Code2 size={16} className="text-copper-400" />;
-    }
-  };
-
-  const filteredSkills =
-    selectedCategory === 'All'
-      ? skills
-      : skills.filter((s) => s.categoryName === selectedCategory);
+  // Map dynamic skills into 6 clean bento categories
+  const bentoGroups = [
+    {
+      title: 'Programming Languages',
+      icon: Code2,
+      match: ['Programming Languages'],
+    },
+    {
+      title: 'Backend & APIs',
+      icon: Server,
+      match: ['Backend Development'],
+    },
+    {
+      title: 'Frontend Development',
+      icon: Layout,
+      match: ['Frontend Development'],
+    },
+    {
+      title: 'Databases & Storage',
+      icon: Database,
+      match: ['Databases & Storage'],
+    },
+    {
+      title: 'AI & Machine Learning',
+      icon: Brain,
+      match: ['AI & Machine Learning'],
+    },
+    {
+      title: 'Tools, DevOps & Core CS',
+      icon: Wrench,
+      match: ['Tools & DevOps', 'Core Computer Science'],
+    },
+  ];
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-[#0d0c0c] dark:bg-[#0d0c0c] bg-white transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="skills"
+      className="py-24 bg-white dark:bg-[#080808] text-slate-900 dark:text-white border-t border-slate-200 dark:border-[#292929] transition-colors"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
-        {/* Section Header */}
-        <div className="flex flex-col items-start mb-12">
-          <div className="inline-flex items-center space-x-2 text-copper-400 font-mono text-xs font-semibold uppercase tracking-widest mb-2">
-            <Code2 size={14} />
-            <span>02 // Technical Competencies</span>
-          </div>
-          <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-slate-900 dark:text-white">
-            Skills & Technologies
+        {/* Header */}
+        <div>
+          <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-slate-900 dark:text-white">
+            Technical Skills
           </h2>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 font-mono">
-            Practical, verified experience across languages, frameworks, databases, and engineering systems.
+          <p className="text-sm text-slate-600 dark:text-[#A0A0A0] mt-2">
+            Verified experience across systems programming, full-stack frameworks, databases, and machine learning.
           </p>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 mb-10 pb-2 border-b border-white/10 dark:border-white/10 border-slate-200">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                selectedCategory === cat
-                  ? 'bg-copper-600 text-white font-bold shadow-md shadow-copper-900/40'
-                  : 'bg-[#161414] dark:bg-[#161414] bg-slate-100 text-slate-400 hover:text-white hover:bg-neutral-800 border border-white/5'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Top Spotlight Container */}
+        <div className="rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#F59E0B]/[0.08] via-slate-50 dark:via-[#111111] to-white dark:to-[#0d0d0d] border border-[#F59E0B]/40 shadow-spotlight-card space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-[#292929] pb-4">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#F59E0B] font-semibold">
+                Primary Tech Focus &amp; Core Strengths
+              </span>
+              <h3 className="font-display text-2xl uppercase tracking-wide text-slate-900 dark:text-white mt-1">
+                Specialized in Full-Lifecycle Product Engineering
+              </h3>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="p-5 rounded-xl bg-white dark:bg-[#080808] border border-slate-200 dark:border-[#292929] hover:border-[#F59E0B]/60 transition-colors space-y-2.5"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center">
+                    <Icon size={18} />
+                  </div>
+                  <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+                    {pillar.title}
+                  </h4>
+                  <p className="text-xs text-slate-600 dark:text-[#A0A0A0] leading-relaxed">
+                    {pillar.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Skills Cards Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
-          {filteredSkills.map((skill, index) => (
-            <div
-              key={`${skill.name}-${index}`}
-              className="p-4 rounded-2xl bg-[#141212] dark:bg-[#141212] bg-slate-50 border border-white/10 dark:border-white/10 border-slate-200 hover:border-copper-500/60 hover:bg-[#1a1717] dark:hover:bg-[#1a1717] transition-all group flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="p-1.5 rounded-lg bg-neutral-900 border border-white/5 group-hover:bg-copper-950/40 transition-colors">
-                    {getCategoryIcon(skill.categoryName || '')}
-                  </div>
-                  {skill.isFeatured && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-copper-500"></span>
-                  )}
-                </div>
-                <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white group-hover:text-copper-400 transition-colors">
-                  {skill.name}
-                </h4>
-              </div>
+        {/* 6-Card Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {bentoGroups.map((group) => {
+            const Icon = group.icon;
+            const groupSkills = skills.filter((s) =>
+              group.match.includes(s.categoryName || '')
+            );
 
-              <div className="mt-3 pt-2 border-t border-white/5 dark:border-white/5 border-slate-200 flex items-center justify-between">
-                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                  {skill.level || 'Proficient'}
-                </span>
-                <Check size={12} className="text-copper-400 opacity-60 group-hover:opacity-100" />
+            return (
+              <div
+                key={group.title}
+                className="rounded-2xl p-6 bg-slate-50 dark:bg-[#111111] border border-slate-200 dark:border-[#292929] hover:border-[#F59E0B]/50 transition-all space-y-4"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2.5">
+                    <div className="p-2 rounded-lg bg-[#F59E0B]/10 text-[#F59E0B]">
+                      <Icon size={17} />
+                    </div>
+                    <h3 className="font-display text-lg uppercase tracking-wide text-slate-900 dark:text-white">
+                      {group.title}
+                    </h3>
+                  </div>
+
+                  <span className="w-7 h-7 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] font-mono text-xs font-bold flex items-center justify-center">
+                    {groupSkills.length}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {groupSkills.map((skill, idx) => (
+                    <span
+                      key={`${skill.name}-${idx}`}
+                      title={skill.level || 'Proficient'}
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#080808] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#292929] hover:border-[#F59E0B]/60 hover:text-[#F59E0B] transition-colors"
+                    >
+                      {skill.name}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>
