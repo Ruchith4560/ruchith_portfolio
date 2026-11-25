@@ -32,6 +32,7 @@ export const initialSkills: Skill[] = [
   { name: "JavaScript (ES6+)", categoryName: "Programming Languages", level: "Proficient", isFeatured: true },
   { name: "TypeScript", categoryName: "Programming Languages", level: "Intermediate", isFeatured: true },
   { name: "SQL", categoryName: "Programming Languages", level: "Proficient", isFeatured: true },
+  { name: "Shell & PowerShell", categoryName: "Programming Languages", level: "Intermediate", isFeatured: false },
 
   // Backend Development
   { name: "Java Spring Boot", categoryName: "Backend Development", level: "Proficient", isFeatured: true },
@@ -39,11 +40,11 @@ export const initialSkills: Skill[] = [
   { name: "Node.js & Express.js", categoryName: "Backend Development", level: "Proficient", isFeatured: true },
   { name: "RESTful API Design", categoryName: "Backend Development", level: "Proficient", isFeatured: true },
   { name: "JWT Authentication", categoryName: "Backend Development", level: "Proficient", isFeatured: true },
+  { name: "WebSocket (STOMP)", categoryName: "Backend Development", level: "Intermediate", isFeatured: false },
   { name: "Spring Security", categoryName: "Backend Development", level: "Intermediate", isFeatured: false },
-  { name: "Microservices Concepts", categoryName: "Backend Development", level: "Intermediate", isFeatured: false },
 
   // Frontend Development
-  { name: "React.js", categoryName: "Frontend Development", level: "Proficient", isFeatured: true },
+  { name: "React.js (18/19)", categoryName: "Frontend Development", level: "Proficient", isFeatured: true },
   { name: "Vite", categoryName: "Frontend Development", level: "Proficient", isFeatured: false },
   { name: "Tailwind CSS", categoryName: "Frontend Development", level: "Proficient", isFeatured: true },
   { name: "HTML5 & Modern CSS", categoryName: "Frontend Development", level: "Proficient", isFeatured: false },
@@ -53,24 +54,26 @@ export const initialSkills: Skill[] = [
   // Databases & ORM
   { name: "PostgreSQL", categoryName: "Databases & Storage", level: "Proficient", isFeatured: true },
   { name: "MongoDB", categoryName: "Databases & Storage", level: "Proficient", isFeatured: true },
-  { name: "MySQL", categoryName: "Databases & Storage", level: "Proficient", isFeatured: false },
-  { name: "SQLite", categoryName: "Databases & Storage", level: "Proficient", isFeatured: false },
+  { name: "Redis", categoryName: "Databases & Storage", level: "Intermediate", isFeatured: true },
+  { name: "Elasticsearch", categoryName: "Databases & Storage", level: "Intermediate", isFeatured: true },
+  { name: "MySQL & SQLite", categoryName: "Databases & Storage", level: "Proficient", isFeatured: false },
   { name: "Spring Data JPA / Hibernate", categoryName: "Databases & Storage", level: "Proficient", isFeatured: true },
   { name: "Mongoose & SQLAlchemy", categoryName: "Databases & Storage", level: "Proficient", isFeatured: false },
 
   // AI & Machine Learning
-  { name: "Scikit-Learn", categoryName: "AI & Machine Learning", level: "Intermediate", isFeatured: true },
-  { name: "XGBoost", categoryName: "AI & Machine Learning", level: "Intermediate", isFeatured: true },
+  { name: "Google Gemini & OpenAI APIs", categoryName: "AI & Machine Learning", level: "Proficient", isFeatured: true },
+  { name: "Scikit-Learn & XGBoost", categoryName: "AI & Machine Learning", level: "Intermediate", isFeatured: true },
   { name: "Pandas & NumPy", categoryName: "AI & Machine Learning", level: "Proficient", isFeatured: true },
-  { name: "OpenAI API Integration", categoryName: "AI & Machine Learning", level: "Intermediate", isFeatured: true },
+  { name: "NetworkX & Tree-sitter", categoryName: "AI & Machine Learning", level: "Intermediate", isFeatured: true },
   { name: "Audio Signal Classification", categoryName: "AI & Machine Learning", level: "Intermediate", isFeatured: false },
 
   // Tools & DevOps
-  { name: "Git & GitHub", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: true },
-  { name: "Docker", categoryName: "Tools & DevOps", level: "Intermediate", isFeatured: true },
-  { name: "Postman", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: true },
-  { name: "VS Code & IntelliJ", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: false },
-  { name: "Linux / Bash", categoryName: "Tools & DevOps", level: "Intermediate", isFeatured: false },
+  { name: "Docker & Docker Compose", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: true },
+  { name: "Git & GitHub Actions (CI/CD)", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: true },
+  { name: "JUnit 5 & Mockito", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: true },
+  { name: "pytest & Jest", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: true },
+  { name: "Prometheus & Grafana", categoryName: "Tools & DevOps", level: "Intermediate", isFeatured: false },
+  { name: "Maven, Render & Vercel", categoryName: "Tools & DevOps", level: "Proficient", isFeatured: false },
 
   // Core Computer Science
   { name: "Data Structures & Algorithms", categoryName: "Core Computer Science", level: "Strong", isFeatured: true },
@@ -84,34 +87,116 @@ export const initialSkills: Skill[] = [
 export const initialProjects: Project[] = [
   {
     id: 1,
-    slug: "smart-ai-healthcare-system",
-    title: "Smart AI Healthcare System",
-    subtitle: "Real-Time Doctor Appointment & Diagnostic Availability Platform",
-    shortDescription: "A full-stack healthcare scheduling and appointment platform with real-time doctor availability management, async FastAPI backend, and sub-200ms latency.",
+    slug: "nextmail-ai",
+    title: "NextMail AI – Email Collaboration Platform",
+    subtitle: "12-Phase Modular Monolith with 7+ Docker Services & 84 Automated Tests",
+    shortDescription: "Full-stack email collaboration platform orchestrating 7+ Docker services (PostgreSQL, Redis, Elasticsearch, MinIO, Prometheus, Grafana), JWZ email threading, Argon2id + JWT auth, WebSocket (STOMP), and Google Gemini API.",
     category: "Full Stack",
-    technologies: ["React.js", "FastAPI", "Python", "JWT", "REST APIs", "Render", "PostgreSQL"],
-    githubUrl: "https://github.com/Ruchith4560/smart-ai-healthcare-system",
-    liveUrl: "https://smart-ai-healthcare-system.onrender.com",
+    technologies: ["Java 21", "Spring Boot", "React 19", "TypeScript", "PostgreSQL", "Redis", "Elasticsearch", "Docker"],
+    githubUrl: "https://github.com/Ruchith4560/NextMail_Ai",
+    liveUrl: "https://github.com/Ruchith4560/NextMail_Ai",
     isFeatured: true,
     displayOrder: 1,
     caseStudy: {
-      overview: "Smart AI Healthcare System streamlines patient-doctor interactions by modernizing appointment scheduling, medical department filtering, and slot allocation.",
-      problemStatement: "Traditional clinical booking workflows cause high scheduling conflicts, long phone wait times, and manual overhead for hospital administration.",
-      solution: "Engineered an asynchronous web portal combining a modern React interface with an asynchronous Python FastAPI REST backend delivering sub-200ms response times, JWT session security, and automated slot locking.",
+      overview: "Built a full-stack email collaboration platform as a 12-phase modular monolith orchestrating 7+ containerized infrastructure services via Docker Compose.",
+      problemStatement: "Standard email prototypes lack authentic RFC 5322 thread reconstruction, full-text indexed search fallbacks, token revocation, and observability.",
+      solution: "Implemented the Jamie Zawinski (JWZ) threading algorithm, Elasticsearch search with automatic PostgreSQL fallback, Argon2id password hashing + short-lived JWTs with Redis revocation blacklists, WebSocket (STOMP) notifications, and Google Gemini AI thread summaries.",
       keyFeatures: [
-        "Real-time doctor calendar and slot availability tracker",
-        "Role-based authentication (Patient vs. Clinical Admin) with JWT",
-        "Instant booking confirmation and appointment status updates",
-        "Asynchronous non-blocking API architecture with optimized database querying",
-        "Production-tested deployment with automated health check pipelines"
+        "12-phase modular monolith orchestrating PostgreSQL, Redis, Elasticsearch, MinIO, Prometheus & Grafana",
+        "Jamie Zawinski (JWZ) algorithm reconstructing email threads from RFC 5322 headers",
+        "Argon2id hashing, short-lived JWTs, refresh tokens & Redis revocation blacklist",
+        "Real-time WebSocket (STOMP) notifications & Google Gemini API thread summaries / reply suggestions",
+        "84 automated tests (Mockito, H2) & GitHub Actions CI/CD pipeline"
       ],
-      architecture: "Decoupled Single Page Application (SPA) on React communicating via HTTPS REST with a Python FastAPI microservice layer backed by transactional database storage.",
-      challenges: "Eliminating race conditions during peak concurrent booking hours when multiple patients attempt to reserve identical 15-minute consultation slots.",
-      lessonsLearned: "Mastered FastAPI asynchronous dependency injection, database connection pooling, and strict schema validation with Pydantic."
+      architecture: "Modular Spring Boot 3 / Java 21 monolith + React 19 TypeScript SPA + multi-service Docker Compose observability stack.",
+      challenges: "Orchestrating Elasticsearch sync with zero-downtime fallback to PostgreSQL and handling token revocation without DB hits.",
+      lessonsLearned: "Mastered JWZ tree threading, Redis revocation patterns, STOMP WebSockets, and multi-service observability."
     }
   },
   {
     id: 2,
+    slug: "ai-change-impact-engine",
+    title: "AI Change Impact Engine",
+    subtitle: "AST Diff Parsing, Reverse BFS Dependency Analysis & Risk Scoring",
+    shortDescription: "Code-review intelligence engine that parses Git diffs with Tree-sitter, runs reverse BFS on a NetworkX dependency graph to trace downstream callers, streams via SSE, and ships 53 automated tests.",
+    category: "AI/ML",
+    technologies: ["Python", "FastAPI", "Node.js", "TypeScript", "React", "NetworkX", "Tree-sitter", "Docker"],
+    githubUrl: "https://github.com/Ruchith4560/ai-change-impact-engine",
+    liveUrl: "https://github.com/Ruchith4560/ai-change-impact-engine",
+    isFeatured: true,
+    displayOrder: 2,
+    caseStudy: {
+      overview: "Built a code-review tool that parses Git diffs with Tree-sitter and runs reverse breadth-first search (BFS) on a NetworkX dependency graph to pinpoint every downstream caller a change can break.",
+      problemStatement: "Developers miss subtle transitive call-chain breakages during code reviews and end up running slow, unprioritized full test suites.",
+      solution: "Designed a Python (FastAPI) AST analysis service behind a Node.js (Express) gateway with Server-Sent Events (SSE) streaming, a CLI, GitHub Actions integration, and an explainable 0–100 risk scoring & test selection model.",
+      keyFeatures: [
+        "Tree-sitter AST diff parsing + reverse BFS over NetworkX dependency graphs",
+        "Python FastAPI analysis engine behind Node.js/Express SSE streaming gateway + CLI & GitHub Actions",
+        "Explainable 0–100 risk score and priority-ranked regression test selector",
+        "Achieved 100% precision/recall and a 33% smaller test suite on a synthetic multi-service benchmark",
+        "53 automated tests (30 pytest, 23 Jest)"
+      ],
+      architecture: "React/TypeScript UI + Node.js/Express SSE gateway + Python FastAPI/NetworkX/Tree-sitter graph analysis microservice.",
+      challenges: "Accurately mapping cross-module symbol edges from raw AST parse trees without false-positive cycles.",
+      lessonsLearned: "Deepened graph algorithms expertise (reverse BFS), AST parsing with Tree-sitter, and SSE real-time streaming."
+    }
+  },
+  {
+    id: 3,
+    slug: "voyageledger-travel-expense",
+    title: "VoyageLedger – Travel Expense Calculator",
+    subtitle: "Precision BigDecimal Financial REST API & Multi-Stage Docker App",
+    shortDescription: "Full-stack travel expense and per-traveller share calculator built with Java 21, Spring Boot, React 18, PostgreSQL, BigDecimal HALF_UP server-side precision, and 34 automated tests.",
+    category: "Full Stack",
+    technologies: ["Java 21", "Spring Boot", "React 18", "TypeScript", "PostgreSQL", "Docker", "JUnit 5"],
+    githubUrl: "https://github.com/Ruchith4560/travel_expense_calculator",
+    liveUrl: "https://github.com/Ruchith4560/travel_expense_calculator",
+    isFeatured: true,
+    displayOrder: 3,
+    caseStudy: {
+      overview: "Developed a REST API and React TypeScript UI that calculates trip expenses and accurate per-traveller shares with zero floating-point rounding drift.",
+      problemStatement: "Client-side IEEE 754 floating-point math produces penny discrepancies when splitting shared travel costs across multiple currencies and participants.",
+      solution: "Engineered server-side financial calculations in Java 21 using BigDecimal with HALF_UP rounding, backed by PostgreSQL persistence and multi-stage Docker deployment.",
+      keyFeatures: [
+        "Exact server-side monetary computation using Java BigDecimal (HALF_UP)",
+        "RESTful API endpoints for trip budgeting, multi-traveller expense splits, and settlements",
+        "34 automated tests (26 backend with JUnit 5, Mockito, MockMvc; 8 frontend tests)",
+        "Containerized with multi-stage Docker builds and a Render deployment blueprint"
+      ],
+      architecture: "Java 21 Spring Boot REST API + PostgreSQL + React 18 TypeScript SPA packaged via multi-stage Dockerfiles.",
+      challenges: "Ensuring remainder cents distribute deterministically across uneven group splits.",
+      lessonsLearned: "Mastered MockMvc controller slice testing, BigDecimal arithmetic invariants, and lean multi-stage Docker images."
+    }
+  },
+  {
+    id: 4,
+    slug: "smart-ai-healthcare-system",
+    title: "Smart AI Healthcare System",
+    subtitle: "Symptom-Based Specialization Engine & Appointment Platform",
+    shortDescription: "Doctor appointment platform with patient/doctor dashboards, slot availability, symptom-based doctor specialization recommendations, JWT RBAC, deployed on Render & Vercel.",
+    category: "Full Stack",
+    technologies: ["FastAPI", "React (Vite)", "SQLAlchemy", "Tailwind CSS", "JWT", "Render", "Vercel"],
+    githubUrl: "https://github.com/Ruchith4560/smart-ai-healthcare-system",
+    liveUrl: "https://smart-ai-healthcare-system.onrender.com",
+    isFeatured: true,
+    displayOrder: 4,
+    caseStudy: {
+      overview: "Built a full-stack doctor appointment platform featuring patient and doctor dashboards, real-time availability slots, booking/cancellation, and a Python symptom-based specialization recommendation engine.",
+      problemStatement: "Patients often struggle to identify the right specialist for their symptoms and encounter high clinical booking friction.",
+      solution: "Engineered FastAPI REST APIs backed by SQLAlchemy with JWT role-based access control and an integrated symptom-to-specialization matching engine.",
+      keyFeatures: [
+        "Dedicated patient and doctor dashboards with slot scheduling, booking & cancellation",
+        "JWT authentication with strict role-based access control (RBAC)",
+        "Python symptom-based engine recommending appropriate doctor specializations",
+        "Deployed in production across Render (backend) and Vercel (frontend)"
+      ],
+      architecture: "React (Vite) + Tailwind CSS frontend hosted on Vercel communicating with FastAPI + SQLAlchemy APIs on Render.",
+      challenges: "Preventing double-booking race conditions across concurrent appointment slot reservations.",
+      lessonsLearned: "Mastered SQLAlchemy ORM transactions, RBAC middleware in FastAPI, and decoupled cloud deployments."
+    }
+  },
+  {
+    id: 5,
     slug: "fraudlens-ai",
     title: "FraudLens AI – Financial Fraud Investigation Platform",
     subtitle: "Real-Time Anomaly Detection & Financial Crime Investigation Engine",
@@ -121,7 +206,7 @@ export const initialProjects: Project[] = [
     githubUrl: "https://github.com/Ruchith4560/finiancial-fraud-investigation-platform",
     liveUrl: "https://fraudlens-ai.vercel.app",
     isFeatured: true,
-    displayOrder: 2,
+    displayOrder: 5,
     caseStudy: {
       overview: "FraudLens AI equips financial compliance teams and forensic analysts with ML-powered automated transaction screening and risk scoring dashboards.",
       problemStatement: "Financial institutions handle millions of digital transactions daily. Manual audits catch less than 12% of fraudulent anomalies and suffer high false positive rates.",
@@ -139,7 +224,7 @@ export const initialProjects: Project[] = [
     }
   },
   {
-    id: 3,
+    id: 6,
     slug: "intelli-credit",
     title: "Intelli-Credit – Corporate Credit Appraisal Engine",
     subtitle: "Automated Corporate Solvency & Default Risk Assessment",
@@ -149,7 +234,7 @@ export const initialProjects: Project[] = [
     githubUrl: "https://github.com/Ruchith4560/INTELLI-CREDIT",
     liveUrl: "https://intelli-credit.onrender.com",
     isFeatured: true,
-    displayOrder: 3,
+    displayOrder: 6,
     caseStudy: {
       overview: "Intelli-Credit accelerates commercial loan underwriting by transforming unstructured balance sheet statements into quantitative creditworthiness ratings.",
       problemStatement: "Corporate credit risk appraisal is typically manual, requiring weeks of accounting review and subject to human confirmation bias.",
@@ -164,90 +249,6 @@ export const initialProjects: Project[] = [
       architecture: "Python analytical service leveraging NumPy and Pandas vectorization with FastAPI endpoints serving calculated risk indices to client dashboards.",
       challenges: "Normalizing disparate corporate accounting formats and inconsistent historical fiscal year intervals.",
       lessonsLearned: "Gained deep proficiency in feature engineering for numerical tabular datasets and building explainable AI scorecards."
-    }
-  },
-  {
-    id: 4,
-    slug: "dhvanisense",
-    title: "DhvaniSense – Voice Detection & Audio API System",
-    subtitle: "Acoustic Signal Processing & Real-Time Audio Event Classifier",
-    shortDescription: "A specialized audio processing system and REST API performing voice activity detection (VAD), acoustic feature extraction, and audio pattern classification.",
-    category: "Backend",
-    technologies: ["Python", "FastAPI", "Librosa", "NumPy", "REST APIs", "Docker", "JWT"],
-    githubUrl: "https://github.com/Ruchith4560/DHVANISENSE",
-    liveUrl: "https://dhvanisense-api.onrender.com",
-    isFeatured: true,
-    displayOrder: 4,
-    caseStudy: {
-      overview: "DhvaniSense is a high-speed audio engineering microservice providing noise-tolerant voice activity detection and acoustic frequency analysis.",
-      problemStatement: "Transcribing and indexing audio streams in noisy ambient settings requires fast signal pre-filtering before feeding heavy speech-to-text models.",
-      solution: "Implemented spectrogram Fourier transformations and energy-threshold spectral centroid extraction to isolate human voice boundaries in real time.",
-      keyFeatures: [
-        "Low-latency voice activity boundary detection",
-        "Fast Fourier Transform (FFT) and Mel-frequency cepstral coefficients (MFCC) extraction",
-        "REST API endpoints accepting streaming audio chunks (WAV, MP3)",
-        "Docker containerization for portable cloud deployment",
-        "Benchmarked audio chunk ingestion with minimal memory footprint"
-      ],
-      architecture: "Containerized Python service exposed through documented OpenAPI endpoints with in-memory audio buffer processing.",
-      challenges: "Minimizing memory leaks when continuous multipart binary audio files are uploaded simultaneously.",
-      lessonsLearned: "Acquired practical knowledge of digital signal processing (DSP), byte streaming in Python, and containerized memory limits."
-    }
-  },
-  {
-    id: 5,
-    slug: "mern-internship-manager",
-    title: "MERN Stack Internship Management Platform",
-    subtitle: "Multi-Role Student Portal & Workflow Automation Engine",
-    shortDescription: "A full-stack workflow automation portal managing student internship applications, milestone submissions, evaluations, and administrative oversight.",
-    category: "Full Stack",
-    technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "Tailwind CSS"],
-    githubUrl: "https://github.com/Ruchith4560/mern-full-stack-task-1",
-    liveUrl: "https://mern-intern-flow.vercel.app",
-    isFeatured: true,
-    displayOrder: 5,
-    caseStudy: {
-      overview: "MERN Stack platform built to automate institutional internship tracking, weekly progress reports, and mentor feedback loops.",
-      problemStatement: "University career coordinators struggle with email-based report submissions, missing deadline visibility, and unstandardized evaluation records.",
-      solution: "Engineered a centralized web application featuring role-based dashboards (Student, Mentor, Admin) with granular permission trees and automated status tracking.",
-      keyFeatures: [
-        "Role-based access control (RBAC) with secure JWT and bcrypt password hashing",
-        "Task submission pipelines with file attachments and deadline validation",
-        "Mentor grading interface with structured rubrics and milestone completion metrics",
-        "Responsive, mobile-optimized UI using React and Tailwind CSS",
-        "MongoDB indexing and schema validation for high-throughput queries"
-      ],
-      architecture: "Classic MERN architecture with modular Express route controllers, Mongoose schemas, and single-page React client.",
-      challenges: "Designing granular permission middleware ensuring students could only view their own records while mentors maintained multi-student cohorts.",
-      lessonsLearned: "Solidified production practices for Express middleware chaining, MongoDB aggregation pipelines, and secure token lifecycle management."
-    }
-  },
-  {
-    id: 6,
-    slug: "nextmail-ai",
-    title: "NextMail AI – Smart Email Assistant",
-    subtitle: "Java 21 & Spring Boot Intelligent Email Categorization Service",
-    shortDescription: "A backend service built with Java 21, Spring Boot, and AI integration for automated email categorization, priority ranking, and context-aware drafting.",
-    category: "Backend",
-    technologies: ["Java 21", "Spring Boot", "Spring Data JPA", "PostgreSQL", "REST APIs", "OpenAI API"],
-    githubUrl: "https://github.com/Ruchith4560/NextMail_Ai",
-    liveUrl: "https://github.com/Ruchith4560/NextMail_Ai",
-    isFeatured: true,
-    displayOrder: 6,
-    caseStudy: {
-      overview: "NextMail AI explores enterprise-grade Java 21 backend engineering to automate triage of incoming correspondence and contextual response generation.",
-      problemStatement: "Professionals spend up to 28% of their workday filtering mundane inquiries and sorting high-priority customer tickets.",
-      solution: "Architected a Spring Boot service leveraging Java 21 virtual threads, JPA repositories, and LLM completions to summarize threads and suggest one-click replies.",
-      keyFeatures: [
-        "Java 21 modern records and pattern matching for clean domain modeling",
-        "Spring Boot RESTful controller architecture with OpenAPI documentation",
-        "Intelligent multi-tier categorization (Urgent, Action Required, Informational)",
-        "Context-sensitive draft response generator using prompt engineering",
-        "PostgreSQL persistence with JPA relationships and optimistic locking"
-      ],
-      architecture: "Clean layered Spring Boot application: Controller -> Service -> Repository -> Database with external AI client adapters.",
-      challenges: "Safely handling LLM latency without blocking HTTP request threads in a high-concurrency enterprise backend.",
-      lessonsLearned: "Gained first-hand experience with Java 21 virtual threads (`Project Loom`), Spring Data JPA transactions, and clean DTO mapping."
     }
   }
 ];
@@ -287,31 +288,46 @@ export const initialExperiences: Experience[] = [
   },
   {
     id: 3,
-    role: "Event Coordinator & Hospitality Lead",
-    organization: "Malai Club",
+    role: "Hospitality Lead",
+    organization: "Malai Club, Anurag University",
     type: "Leadership",
     startDate: "Jun 2025",
     endDate: "Present",
     isCurrent: true,
     location: "Anurag University, Hyderabad",
     description: [
-      "Direct end-to-end logistics, schedule management, and hospitality operations for institutional cultural and technical events hosting 100+ attendees.",
+      "Plan and run cultural and technical events for 100+ students, handling scheduling, vendor coordination, and on-the-day logistics.",
       "Liaise with external guests, faculty coordinators, and student teams to ensure punctual, seamless event execution under tight timelines.",
       "Hone cross-functional stakeholder collaboration, critical crisis management, and budget tracking alongside core engineering studies."
     ],
-    technologies: ["Operations Management", "Cross-Functional Collaboration", "Public Relations", "Crisis Management"]
+    technologies: ["Operations Management", "Cross-Functional Collaboration", "Public Relations", "Event Logistics"]
+  },
+  {
+    id: 4,
+    role: "Event Coordinator",
+    organization: "Kriya Club, Anurag University",
+    type: "Leadership",
+    startDate: "Jun 2025",
+    endDate: "Present",
+    isCurrent: true,
+    location: "Anurag University, Hyderabad",
+    description: [
+      "Coordinated ~25 club events since Jun 2025, handling end-to-end event planning, scheduling, and on-the-day execution.",
+      "Represented Kriya Club on stage during Anurag University Orientation Day 2026 in front of ~3,000 incoming students."
+    ],
+    technologies: ["Event Planning", "Public Speaking", "Team Coordination", "Student Engagement"]
   }
 ];
 
 export const initialEducation: Education[] = [
   {
     id: 1,
-    institution: "Anurag University",
+    institution: "Anurag University, Hyderabad",
     degree: "Bachelor of Technology (B.Tech)",
     fieldOfStudy: "Computer Science and Engineering",
     startDate: "2024",
     endDate: "2028",
-    grade: "Pursuing (Class of 2028)",
+    grade: "CGPA: 9.05",
     activities: [
       "IEEE Computer Society AU CEG Student Branch Member & Content Lead",
       "KRIYA Club Member",

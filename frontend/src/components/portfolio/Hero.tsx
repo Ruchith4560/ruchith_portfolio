@@ -104,8 +104,8 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
   ];
 
   const heroStats = [
+    { value: '9.05', label: 'CGPA, B.Tech CSE at Anurag University' },
     { value: '19+', label: 'Public repositories on GitHub' },
-    { value: '6', label: 'Featured Full-Stack & AI systems' },
     { value: '500+', label: 'Members engaged via IEEE CS' },
   ];
 

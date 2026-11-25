@@ -303,26 +303,38 @@ public class DataSeeder implements CommandLineRunner {
         experienceRepository.save(e2);
 
         ExperienceEntity e3 = new ExperienceEntity();
-        e3.setRole("Event Coordinator & Hospitality Lead");
-        e3.setOrganization("Malai Club");
+        e3.setRole("Hospitality Lead");
+        e3.setOrganization("Malai Club, Anurag University");
         e3.setType("Leadership");
         e3.setStartDate("Jun 2025");
         e3.setEndDate("Present");
         e3.setCurrent(true);
         e3.setLocation("Anurag University, Hyderabad");
-        e3.setDescription("Direct end-to-end logistics, schedule management, and hospitality operations for institutional cultural and technical events hosting 100+ attendees.\nLiaise with external guests, faculty coordinators, and student teams to ensure punctual, seamless event execution under tight timelines.\nHone cross-functional stakeholder collaboration, critical crisis management, and budget tracking.");
-        e3.setTechnologies("Operations Management,Cross-Functional Collaboration,Public Relations,Crisis Management");
+        e3.setDescription("Plan and run cultural and technical events for 100+ students, handling scheduling, vendor coordination, and on-the-day logistics.\nLiaise with external guests, faculty coordinators, and student teams to ensure punctual, seamless event execution under tight timelines.");
+        e3.setTechnologies("Operations Management,Cross-Functional Collaboration,Public Relations,Event Logistics");
         experienceRepository.save(e3);
+
+        ExperienceEntity e4 = new ExperienceEntity();
+        e4.setRole("Event Coordinator");
+        e4.setOrganization("Kriya Club, Anurag University");
+        e4.setType("Leadership");
+        e4.setStartDate("Jun 2025");
+        e4.setEndDate("Present");
+        e4.setCurrent(true);
+        e4.setLocation("Anurag University, Hyderabad");
+        e4.setDescription("Coordinated ~25 club events since Jun 2025, handling end-to-end event planning, scheduling, and on-the-day execution.\nRepresented Kriya Club on stage during Anurag University Orientation Day 2026 in front of ~3,000 incoming students.");
+        e4.setTechnologies("Event Planning,Public Speaking,Team Coordination,Student Engagement");
+        experienceRepository.save(e4);
     }
 
     private void seedEducation() {
         EducationEntity edu = new EducationEntity();
-        edu.setInstitution("Anurag University");
+        edu.setInstitution("Anurag University, Hyderabad");
         edu.setDegree("Bachelor of Technology (B.Tech)");
         edu.setFieldOfStudy("Computer Science and Engineering");
         edu.setStartDate("2024");
         edu.setEndDate("2028");
-        edu.setGrade("Pursuing (Class of 2028)");
+        edu.setGrade("CGPA: 9.05");
         edu.setActivities("IEEE Computer Society AU CEG Student Branch Member & Content Lead\nKRIYA Club Member\nMalai Club Coordinator & Hospitality Lead");
         edu.setCoursework("Data Structures & Algorithms,Object-Oriented Programming (Java/C++),Database Management Systems (SQL & Relational Design),Operating Systems,Computer Networks,Software Engineering");
         educationRepository.save(edu);

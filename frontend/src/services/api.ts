@@ -43,15 +43,15 @@ client.interceptors.request.use((config) => {
 
 // Central local storage cache keys for dynamic offline/standalone fallback mode
 const CACHE_KEYS = {
-  profile: 'portfolio_dyn_profile_v3',
-  skills: 'portfolio_dyn_skills_v3',
-  projects: 'portfolio_dyn_projects_v3',
-  experiences: 'portfolio_dyn_experiences_v3',
-  education: 'portfolio_dyn_education_v3',
-  certifications: 'portfolio_dyn_certifications_v3',
-  achievements: 'portfolio_dyn_achievements_v3',
-  codingProfiles: 'portfolio_dyn_coding_profiles_v3',
-  messages: 'portfolio_dyn_messages_v3',
+  profile: 'portfolio_dyn_profile_v4',
+  skills: 'portfolio_dyn_skills_v4',
+  projects: 'portfolio_dyn_projects_v4',
+  experiences: 'portfolio_dyn_experiences_v4',
+  education: 'portfolio_dyn_education_v4',
+  certifications: 'portfolio_dyn_certifications_v4',
+  achievements: 'portfolio_dyn_achievements_v4',
+  codingProfiles: 'portfolio_dyn_coding_profiles_v4',
+  messages: 'portfolio_dyn_messages_v4',
 };
 
 const getCachedOrInit = <T>(key: string, defaultVal: T): T => {
