@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../../context/ThemeContext';
-import { Sun, Moon, Menu, X, FileDown, Shield } from 'lucide-react';
+import { Sun, Moon, Menu, X, Shield } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 interface NavbarProps {
@@ -9,7 +9,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = '/assets/Ruchith_Macha_Resume.pdf' }) => {
   const { theme, toggleTheme } = useTheme();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const location = useLocation();
@@ -18,11 +17,9 @@ export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = '/assets/Ruchith_Mac
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
       if (!isHome) return;
       const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'education', 'coding', 'contact'];
-      const scrollPosition = window.scrollY + 120;
+      const scrollPosition = window.scrollY + 140;
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -42,12 +39,11 @@ export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = '/assets/Ruchith_Mac
   }, [isHome]);
 
   const navLinks = [
+    { name: 'Home', href: '#hero' },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Coding', href: '#coding' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -64,137 +60,116 @@ export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = '/assets/Ruchith_Mac
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#0a0a0c]/90 dark:bg-[#0a0a0c]/90 bg-white/90 backdrop-blur-md border-b border-rose-950/30 dark:border-rose-950/40 border-slate-200 shadow-lg'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo / Monogram */}
-          <Link
-            to="/"
-            className="flex items-center space-x-3 group cursor-pointer focus:outline-none"
-          >
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-rose-600 to-rose-900 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:shadow-rose-600/30 group-hover:scale-105 transition-all">
-              RM
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display font-bold text-lg tracking-wider text-slate-900 dark:text-white group-hover:text-rose-600 transition-colors">
-                RUCHITH MACHA
-              </span>
-              <span className="text-xs text-rose-600 dark:text-rose-500 font-mono tracking-widest uppercase">
-                Software Engineer
-              </span>
-            </div>
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
+      <div className="max-w-7xl mx-auto flex items-center justify-between">
+        
+        {/* Brand: Clean modern uppercase text logo */}
+        <Link
+          to="/"
+          className="flex items-center space-x-2 group cursor-pointer focus:outline-none"
+        >
+          <span className="font-display font-extrabold text-base sm:text-lg tracking-widest text-slate-900 dark:text-white uppercase group-hover:text-copper-400 transition-colors">
+            RUCHITH MACHA
+          </span>
+          <span className="w-1.5 h-1.5 rounded-full bg-copper-500 animate-pulse"></span>
+        </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace('#', '');
-              return (
-                <button
-                  key={link.name}
-                  onClick={() => handleNavClick(link.href)}
-                  className={`px-3 py-1.5 text-xs lg:text-sm font-medium tracking-wide uppercase transition-all rounded-md cursor-pointer ${
-                    isActive
-                      ? 'text-rose-600 dark:text-rose-500 bg-rose-500/10 font-semibold'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-neutral-800/60'
-                  }`}
-                >
-                  {link.name}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right Action Buttons */}
-          <div className="hidden md:flex items-center space-x-3">
-            {/* Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle Dark and Light Mode"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-neutral-800 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
-            {/* Admin Portal Shortcut */}
-            <Link
-              to="/admin"
-              title="Admin Dashboard"
-              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-neutral-800 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
-            >
-              <Shield size={18} />
-            </Link>
-
-            {/* Resume Button */}
-            <a
-              href={resumeUrl}
-              download="Ruchith_Macha_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs lg:text-sm font-semibold tracking-wider uppercase shadow-md shadow-rose-900/30 hover:shadow-rose-600/40 hover:-translate-y-0.5 transition-all"
-            >
-              <FileDown size={16} />
-              <span>Resume</span>
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center space-x-2">
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle Dark/Light Mode"
-              className="p-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-neutral-800"
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-neutral-800"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0c0c10] dark:bg-[#0c0c10] bg-white border-b border-rose-950/40 dark:border-rose-950/40 border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-2xl animate-fade-in">
-          <div className="flex flex-col space-y-2">
-            {navLinks.map((link) => (
+        {/* Center: Floating Glass Pill Navbar (exact style from reference) */}
+        <nav className="hidden md:flex items-center space-x-1 px-4 py-1.5 rounded-full bg-[#161414]/75 dark:bg-[#161414]/75 bg-white/80 backdrop-blur-xl border border-white/10 dark:border-white/10 border-slate-200/80 shadow-2xl">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.replace('#', '');
+            return (
               <button
                 key={link.name}
                 onClick={() => handleNavClick(link.href)}
-                className="text-left px-3 py-2 text-sm font-medium uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:text-rose-500 hover:bg-rose-950/20 rounded-md transition-colors"
+                className={`px-4 py-1.5 text-xs font-sans tracking-wide transition-all rounded-full cursor-pointer ${
+                  isActive
+                    ? 'text-white bg-white/15 font-semibold shadow-inner'
+                    : 'text-slate-400 dark:text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
               >
                 {link.name}
               </button>
-            ))}
-          </div>
-          <div className="pt-3 border-t border-slate-200 dark:border-neutral-800 flex items-center justify-between">
+            );
+          })}
+        </nav>
+
+        {/* Right Action: Floating Pill Button & Icons */}
+        <div className="hidden md:flex items-center space-x-3">
+          {/* Theme Switcher */}
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle Theme"
+            className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          {/* Admin Link */}
+          <Link
+            to="/admin"
+            title="Admin Console"
+            className="p-2 rounded-full text-slate-500 hover:text-copper-400 hover:bg-white/10 transition-colors"
+          >
+            <Shield size={17} />
+          </Link>
+
+          {/* "Get in Touch" Pill Button (exact style from reference) */}
+          <button
+            onClick={() => handleNavClick('#contact')}
+            className="px-5 py-2 rounded-full border border-neutral-700/80 hover:border-copper-500/80 text-white dark:text-white text-xs font-sans tracking-wide bg-neutral-900/60 dark:bg-neutral-900/60 hover:bg-copper-600/20 transition-all cursor-pointer shadow-md"
+          >
+            Get in Touch
+          </button>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <div className="flex md:hidden items-center space-x-2">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle Theme"
+            className="p-2 rounded-full text-slate-400 hover:text-white bg-neutral-900/60"
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-full text-slate-400 hover:text-white bg-neutral-900/60 border border-neutral-800"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden mt-3 mx-auto max-w-sm rounded-2xl bg-[#121111]/95 backdrop-blur-2xl border border-neutral-800 p-4 space-y-2 shadow-2xl animate-fade-in text-center">
+          {navLinks.map((link) => (
+            <button
+              key={link.name}
+              onClick={() => handleNavClick(link.href)}
+              className="block w-full py-2.5 text-xs uppercase tracking-wider text-slate-300 hover:text-copper-400 hover:bg-white/5 rounded-lg transition-colors font-medium"
+            >
+              {link.name}
+            </button>
+          ))}
+          <div className="pt-2 border-t border-neutral-800 flex items-center justify-between">
             <Link
               to="/admin"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center space-x-2 text-xs uppercase tracking-wider text-slate-500 hover:text-rose-500 py-2"
+              className="text-xs text-slate-400 hover:text-copper-400 flex items-center space-x-1"
             >
-              <Shield size={16} />
-              <span>Admin Portal</span>
+              <Shield size={14} />
+              <span>Admin</span>
             </Link>
             <a
               href={resumeUrl}
               download="Ruchith_Macha_Resume.pdf"
               target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-semibold uppercase shadow"
+              rel="noreferrer"
+              className="px-4 py-1.5 rounded-full bg-copper-600 text-white text-xs font-semibold uppercase"
             >
-              <FileDown size={14} />
-              <span>Download Resume</span>
+              Resume
             </a>
           </div>
         </div>

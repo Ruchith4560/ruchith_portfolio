@@ -25,13 +25,13 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
   });
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-[#0c0c10] dark:bg-[#0c0c10] bg-slate-50 transition-colors">
+    <section id="projects" className="py-24 relative overflow-hidden bg-[#0d0c0c] dark:bg-[#0d0c0c] bg-slate-50 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="inline-flex items-center space-x-2 text-rose-500 font-mono text-xs font-semibold uppercase tracking-widest mb-2">
+            <div className="inline-flex items-center space-x-2 text-copper-400 font-mono text-xs font-semibold uppercase tracking-widest mb-2">
               <FolderGit2 size={14} />
               <span>03 // Engineered Systems</span>
             </div>
@@ -51,21 +51,21 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
               placeholder="Search by tech or keyword..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-xs font-mono rounded-xl bg-[#121217] dark:bg-[#121217] bg-white border border-neutral-800 dark:border-neutral-800 border-slate-300 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-rose-600 transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 text-xs font-mono rounded-full bg-[#161414] dark:bg-[#161414] bg-white border border-white/10 dark:border-white/10 border-slate-300 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-copper-500 transition-colors"
             />
           </div>
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap gap-2 mb-10 pb-2 border-b border-neutral-800 dark:border-neutral-800 border-slate-200">
+        <div className="flex flex-wrap gap-2 mb-10 pb-2 border-b border-white/10 dark:border-white/10 border-slate-200">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-rose-600 text-white font-bold shadow-md shadow-rose-900/40'
-                  : 'bg-[#121217] dark:bg-[#121217] bg-white text-slate-400 hover:text-white hover:bg-neutral-800'
+                  ? 'bg-copper-600 text-white font-bold shadow-md shadow-copper-900/40'
+                  : 'bg-[#161414] dark:bg-[#161414] bg-white text-slate-400 hover:text-white hover:bg-neutral-800 border border-white/5'
               }`}
             >
               {cat}
@@ -80,14 +80,14 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
             return (
               <div
                 key={project.slug}
-                className="group relative rounded-2xl bg-[#121217] dark:bg-[#121217] bg-white border border-neutral-800/80 dark:border-neutral-800/80 border-slate-200 hover:border-rose-600/70 transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between overflow-hidden"
+                className="group relative rounded-3xl bg-[#141212] dark:bg-[#141212] bg-white border border-white/10 dark:border-white/10 border-slate-200 hover:border-copper-500/60 transition-all duration-300 hover:-translate-y-1.5 shadow-xl flex flex-col justify-between overflow-hidden"
               >
-                {/* Top bar with index number (matching reference style: 01, 02, 03) */}
+                {/* Top bar with index number */}
                 <div className="p-6 pb-0 flex items-center justify-between">
-                  <span className="font-mono text-xl font-black text-rose-500/90 group-hover:text-rose-400">
+                  <span className="font-mono text-xl font-black text-copper-400 group-hover:text-copper-300">
                     {indexStr}
                   </span>
-                  <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-neutral-800/80 dark:bg-neutral-800/80 bg-slate-100 text-rose-400 dark:text-rose-400 text-rose-600 border border-neutral-700/50">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-copper-950/40 text-copper-400 border border-copper-800/40">
                     {project.category}
                   </span>
                 </div>
@@ -97,10 +97,10 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                   <div>
                     <h3
                       onClick={() => setActiveModalProject(project)}
-                      className="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-rose-500 transition-colors cursor-pointer flex items-center justify-between"
+                      className="font-display font-bold text-xl text-slate-900 dark:text-white group-hover:text-copper-400 transition-colors cursor-pointer flex items-center justify-between"
                     >
                       <span>{project.title}</span>
-                      <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 text-rose-500 transition-opacity" />
+                      <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 text-copper-400 transition-opacity" />
                     </h3>
                     {project.subtitle && (
                       <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
@@ -118,13 +118,13 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                     {project.technologies.slice(0, 5).map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-neutral-900 dark:bg-neutral-900 bg-slate-100 text-slate-400 dark:text-slate-400 text-slate-700 border border-neutral-800/80"
+                        className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-white/5 dark:bg-white/5 bg-slate-100 text-slate-400 dark:text-slate-400 text-slate-700 border border-white/5"
                       >
                         {tech}
                       </span>
                     ))}
                     {project.technologies.length > 5 && (
-                      <span className="px-1.5 py-0.5 text-[10px] font-mono text-rose-400">
+                      <span className="px-2 py-0.5 text-[10px] font-mono text-copper-400">
                         +{project.technologies.length - 5}
                       </span>
                     )}
@@ -132,10 +132,10 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                 </div>
 
                 {/* Footer Action Links */}
-                <div className="p-6 pt-4 border-t border-neutral-800/70 dark:border-neutral-800/70 border-slate-200 flex items-center justify-between">
+                <div className="p-6 pt-4 border-t border-white/10 dark:border-white/10 border-slate-200 flex items-center justify-between">
                   <button
                     onClick={() => setActiveModalProject(project)}
-                    className="text-xs font-mono font-bold uppercase tracking-wider text-rose-500 hover:text-rose-400 transition-colors cursor-pointer"
+                    className="text-xs font-mono font-bold uppercase tracking-wider text-copper-400 hover:text-copper-300 transition-colors cursor-pointer"
                   >
                     Case Study →
                   </button>
@@ -146,7 +146,7 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2 rounded-lg bg-neutral-900 dark:bg-neutral-900 bg-slate-100 text-slate-400 hover:text-white hover:bg-rose-600 transition-all"
+                        className="p-2 rounded-full bg-neutral-900 dark:bg-neutral-900 bg-slate-100 text-slate-400 hover:text-white hover:bg-copper-600 transition-all"
                         title="GitHub Repo"
                       >
                         <Github size={15} />
@@ -157,7 +157,7 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2 rounded-lg bg-neutral-900 dark:bg-neutral-900 bg-slate-100 text-slate-400 hover:text-white hover:bg-rose-600 transition-all"
+                        className="p-2 rounded-full bg-neutral-900 dark:bg-neutral-900 bg-slate-100 text-slate-400 hover:text-white hover:bg-copper-600 transition-all"
                         title="Live Deployment"
                       >
                         <ExternalLink size={15} />
@@ -172,7 +172,7 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
 
         {/* Empty Search State */}
         {filteredProjects.length === 0 && (
-          <div className="py-16 text-center rounded-2xl bg-[#121217] border border-neutral-800">
+          <div className="py-16 text-center rounded-3xl bg-[#141212] border border-white/10">
             <p className="font-mono text-sm text-slate-400">
               No projects found matching "{searchQuery}" in {selectedCategory}.
             </p>
@@ -181,7 +181,7 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
                 setSearchQuery('');
                 setSelectedCategory('All');
               }}
-              className="mt-4 px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-mono uppercase"
+              className="mt-4 px-5 py-2 rounded-full bg-copper-600 text-white text-xs font-mono uppercase"
             >
               Reset Filters
             </button>

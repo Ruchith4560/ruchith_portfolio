@@ -7,7 +7,19 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      boxShadow: {
+        'glow-pill': '0 0 35px 2px rgba(234, 88, 12, 0.55), 0 0 70px 10px rgba(225, 29, 72, 0.3)',
+        'glow-dock': '0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.1)',
+      },
       colors: {
+        copper: {
+          400: '#fb923c',
+          500: '#f97316',
+          600: '#ea580c',
+          700: '#c2410c',
+          800: '#9a3412',
+          900: '#7c2d12',
+        },
         crimson: {
           50: '#fff1f2',
           100: '#ffe4e6',
