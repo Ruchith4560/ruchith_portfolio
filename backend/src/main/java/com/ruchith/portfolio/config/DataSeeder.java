@@ -294,11 +294,11 @@ public class DataSeeder implements CommandLineRunner {
         e2.setRole("MERN Stack Developer Intern");
         e2.setOrganization("Alfido Tech");
         e2.setType("Internship");
-        e2.setStartDate("May 2026");
-        e2.setEndDate("Jun 2026");
+        e2.setStartDate("May 10, 2026");
+        e2.setEndDate("Jul 10, 2026");
         e2.setCurrent(false);
         e2.setLocation("Remote · Hyderabad");
-        e2.setDescription("Selected for the 45-day task-based MERN Stack Developer Internship program (Candidate ID: BS/REG/120097).\nEngineered full-stack workflow automation systems and REST APIs using MongoDB, Express.js, React.js, Node.js, JWT authentication, and Tailwind CSS.\nDelivered multi-stage production full-stack engineering tasks with optimized database indexing and role-based access control.");
+        e2.setDescription("Completed 2-month MERN Stack Developer Internship program (May 10, 2026 – Jul 10, 2026; Candidate ID: BS/REG/120097; AICTE, ISO 9001:2015 & MSME recognized).\nEngineered full-stack workflow automation systems and REST APIs using MongoDB, Express.js, React.js, Node.js, JWT authentication, and Tailwind CSS.\nDelivered multi-stage production full-stack engineering tasks with optimized database indexing and role-based access control.");
         e2.setTechnologies("MongoDB,Express.js,React.js,Node.js,JWT,Tailwind CSS");
         experienceRepository.save(e2);
 
@@ -351,6 +351,11 @@ public class DataSeeder implements CommandLineRunner {
         saveCert("HTML Essentials", "Cisco Networking Academy · JS Institute", "Mar 17, 2026", null, null, "/assets/certs/cisco-html.jpg", "Cisco NetAcad", "Web Development");
         saveCert("HP Power Lab 2.0 – National Assessment Round 1", "Unstop / HP", "Nov 2025", "5dd72d99-a246-4470-832d-ead05f00e045", "https://unstop.com/certificate-preview/5dd72d99-a246-4470-832d-ead05f00e045", null, "Assessment", "National Assessment");
         saveCert("FIGMANIA UI/UX Design Workshop", "Dept. of CSE, Anurag University", "Aug 21, 2025", null, null, "/assets/certs/figmania-uiux.jpg", "UI/UX Design", "Design");
+        saveCert("Develop AI-Powered Prototypes in Google AI Studio", "Google Cloud", "Aug 23, 2026", null, "https://www.credly.com/go/lbtPh6zi", "/assets/certs/google-ai-studio.jpg", "AI Skill Badge", "AI & Cloud");
+        saveCert("MERN Stack Developer Internship – Certificate of Completion", "Alfido Tech · AICTE / ISO 9001:2015", "May 10 – Jul 10, 2026", "BS/REG/120097", "/assets/certs/alfido-completion.pdf", "/assets/certs/alfido-completion.jpg", "2-Month Internship", "Internship & Full-Stack");
+        saveCert("Get started with Microsoft Copilot", "Microsoft", "Sep 1, 2026", null, "/assets/certs/microsoft-copilot-start.pdf", "/assets/certs/microsoft-copilot-start.jpg", "Microsoft Copilot", "AI & Cloud");
+        saveCert("Explore prebuilt Microsoft 365 Copilot agents", "Microsoft", "Sep 1, 2026", null, "/assets/certs/microsoft-copilot-agents.pdf", "/assets/certs/microsoft-copilot-agents.jpg", "Copilot Agents", "AI & Cloud");
+        saveCert("Problem Solving & Innovation (Microcertificate)", "Wadhwani Foundation", "Sep 15, 2026", null, "/assets/certs/wadhwani-problem-solving.pdf", "/assets/certs/wadhwani-problem-solving.jpg", "4 Hours Training", "Problem Solving");
     }
 
     private void seedCodingProfiles() {

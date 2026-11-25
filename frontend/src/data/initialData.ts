@@ -274,12 +274,12 @@ export const initialExperiences: Experience[] = [
     role: "MERN Stack Developer Intern",
     organization: "Alfido Tech",
     type: "Internship",
-    startDate: "May 2026",
-    endDate: "Jun 2026",
+    startDate: "May 10, 2026",
+    endDate: "Jul 10, 2026",
     isCurrent: false,
     location: "Remote · Hyderabad",
     description: [
-      "Selected for the 45-day task-based MERN Stack Developer Internship program (Candidate ID: BS/REG/120097).",
+      "Completed 2-month MERN Stack Developer Internship program (May 10, 2026 – Jul 10, 2026; Candidate ID: BS/REG/120097; AICTE, ISO 9001:2015 & MSME recognized).",
       "Engineered full-stack workflow automation systems and REST APIs using MongoDB, Express.js, React.js, Node.js, JWT authentication, and Tailwind CSS.",
       "Delivered multi-stage production full-stack engineering tasks (`mern-full-stack-task-1/2/3`) with optimized database indexing and role-based access control."
     ],
@@ -413,6 +413,57 @@ export const initialCertifications: Certification[] = [
     imageUrl: "/assets/certs/figmania-uiux.jpg",
     badge: "UI/UX Design",
     category: "Design"
+  },
+  {
+    id: 10,
+    title: "Develop AI-Powered Prototypes in Google AI Studio",
+    issuingOrganization: "Google Cloud",
+    issueDate: "Aug 23, 2026",
+    credentialUrl: "https://www.credly.com/go/lbtPh6zi",
+    imageUrl: "/assets/certs/google-ai-studio.jpg",
+    badge: "AI Skill Badge",
+    category: "AI & Cloud"
+  },
+  {
+    id: 11,
+    title: "MERN Stack Developer Internship – Certificate of Completion",
+    issuingOrganization: "Alfido Tech · AICTE / ISO 9001:2015",
+    issueDate: "May 10 – Jul 10, 2026",
+    credentialId: "BS/REG/120097",
+    credentialUrl: "/assets/certs/alfido-completion.pdf",
+    imageUrl: "/assets/certs/alfido-completion.jpg",
+    badge: "2-Month Internship",
+    category: "Internship & Full-Stack"
+  },
+  {
+    id: 12,
+    title: "Get started with Microsoft Copilot",
+    issuingOrganization: "Microsoft",
+    issueDate: "Sep 1, 2026",
+    credentialUrl: "/assets/certs/microsoft-copilot-start.pdf",
+    imageUrl: "/assets/certs/microsoft-copilot-start.jpg",
+    badge: "Microsoft Copilot",
+    category: "AI & Cloud"
+  },
+  {
+    id: 13,
+    title: "Explore prebuilt Microsoft 365 Copilot agents",
+    issuingOrganization: "Microsoft",
+    issueDate: "Sep 1, 2026",
+    credentialUrl: "/assets/certs/microsoft-copilot-agents.pdf",
+    imageUrl: "/assets/certs/microsoft-copilot-agents.jpg",
+    badge: "Copilot Agents",
+    category: "AI & Cloud"
+  },
+  {
+    id: 14,
+    title: "Problem Solving & Innovation (Microcertificate)",
+    issuingOrganization: "Wadhwani Foundation",
+    issueDate: "Sep 15, 2026",
+    credentialUrl: "/assets/certs/wadhwani-problem-solving.pdf",
+    imageUrl: "/assets/certs/wadhwani-problem-solving.jpg",
+    badge: "4 Hours Training",
+    category: "Problem Solving"
   }
 ];
 
@@ -485,21 +536,25 @@ export const initialAchievements: Achievement[] = [
   },
   {
     id: 3,
-    badge: "💼 Industry Selection · MERN Stack",
-    title: "MERN Stack Developer Intern Offer — Alfido Tech",
-    organization: "Alfido Tech · Hyderabad",
-    date: "May 10, 2026",
-    summary: "Selected for a 45-day task-based MERN Stack Developer Internship at Alfido Tech (Candidate ID: BS/REG/120097), building production-grade full-stack applications and RESTful architectures.",
+    badge: "💼 Completed Internship · 2 Months",
+    title: "MERN Stack Developer Internship — Alfido Tech",
+    organization: "Alfido Tech · AICTE / ISO 9001:2015 Recognized",
+    date: "May 10 – Jul 10, 2026",
+    summary: "Successfully completed a 2-month MERN Stack Developer Internship at Alfido Tech (Candidate ID: BS/REG/120097), building production-grade full-stack applications and RESTful architectures.",
     highlights: [
-      "Selected for the MERN Stack Developer Intern track based on full-stack technical competence and portfolio projects.",
-      "Completed task-based full-stack modules using MongoDB, Express.js, React.js, Node.js, JWT, and Tailwind CSS."
+      "Completed 2-month end-to-end engineering internship from May 10, 2026 to Jul 10, 2026 with official Certificate of Completion.",
+      "Delivered multi-stage full-stack modules (`mern-full-stack-task-1/2/3`) using MongoDB, Express.js, React.js, Node.js, JWT, and Tailwind CSS."
     ],
-    tags: ["MERN Stack", "Internship Offer", "Full-Stack Engineering", "Alfido Tech"],
+    tags: ["MERN Stack", "Completed Internship", "Full-Stack Engineering", "Alfido Tech"],
     postUrl: "https://www.linkedin.com/in/ruchith-macha-504704327/recent-activity/documents/",
     images: [
       {
+        url: "/assets/certs/alfido-completion.jpg",
+        caption: "Alfido Tech 2-Month MERN Stack Developer Internship Certificate of Completion (BS/REG/120097)"
+      },
+      {
         url: "/assets/certs/alfido-offer-1.jpg",
-        caption: "Alfido Tech MERN Stack Developer Internship Offer Letter (Candidate ID: BS/REG/120097)"
+        caption: "Alfido Tech MERN Stack Developer Internship Offer Letter"
       }
     ]
   }

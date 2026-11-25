@@ -48,7 +48,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ certifications }
               Licenses &amp; Certifications
             </h2>
             <p className="text-sm text-slate-600 dark:text-[#A0A0A0] mt-2">
-              Verified technical certifications from NPTEL (IIT Kharagpur), MongoDB, Cisco Networking Academy, and Unstop.
+              Verified certifications from Google Cloud, Microsoft, NPTEL (IIT Kharagpur), MongoDB, Alfido Tech, Wadhwani Foundation, Cisco, and Unstop.
             </p>
           </div>
         </div>
