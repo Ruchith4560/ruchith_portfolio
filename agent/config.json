@@ -1,0 +1,24 @@
+{
+  "profiles": {
+    "github": {
+      "username": "Ruchith4560",
+      "url": "https://github.com/Ruchith4560"
+    },
+    "leetcode": {
+      "username": "macha_ruchith",
+      "url": "https://leetcode.com/u/macha_ruchith/"
+    },
+    "hackerrank": {
+      "username": "24eg105q45",
+      "url": "https://www.hackerrank.com/profile/24eg105q45"
+    },
+    "linkedin": {
+      "username": "ruchith-macha-504704327",
+      "url": "https://www.linkedin.com/in/ruchith-macha-504704327/"
+    }
+  },
+  "settings": {
+    "auto_commit": false,
+    "verify_build_after_sync": true
+  }
+}

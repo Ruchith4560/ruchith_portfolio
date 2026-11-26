@@ -103,14 +103,6 @@ export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = '/assets/Ruchith_Mac
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
 
-          <Link
-            to="/admin"
-            title="Admin Console"
-            className="p-2 rounded-lg text-slate-600 dark:text-[#A0A0A0] hover:text-[#F59E0B] dark:hover:text-[#F59E0B] hover:bg-slate-100 dark:hover:bg-[#111111] transition-colors"
-          >
-            <Shield size={17} />
-          </Link>
-
           <a
             href={resumeUrl}
             download="Ruchith_Macha_Resume.pdf"

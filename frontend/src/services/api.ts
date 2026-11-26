@@ -297,6 +297,39 @@ export const portfolioApi = {
     }
   },
 
+  // Certification Admin Operations
+  async saveCertification(cert: Certification): Promise<Certification> {
+    try {
+      if (cert.id) {
+        const res = await client.put<Certification>(`/admin/certifications/${cert.id}`, cert);
+        return res.data;
+      } else {
+        const res = await client.post<Certification>('/admin/certifications', cert);
+        return res.data;
+      }
+    } catch {
+      const list = getCachedOrInit<Certification[]>(CACHE_KEYS.certifications, initialCertifications);
+      let updated: Certification[];
+      if (cert.id) {
+        updated = list.map(c => c.id === cert.id ? { ...c, ...cert } : c);
+      } else {
+        const newCert = { ...cert, id: Date.now() };
+        updated = [newCert, ...list];
+      }
+      setCached(CACHE_KEYS.certifications, updated);
+      return cert;
+    }
+  },
+
+  async deleteCertification(id: number): Promise<void> {
+    try {
+      await client.delete(`/admin/certifications/${id}`);
+    } catch {
+      const list = getCachedOrInit<Certification[]>(CACHE_KEYS.certifications, initialCertifications);
+      setCached(CACHE_KEYS.certifications, list.filter(c => c.id !== id));
+    }
+  },
+
   // Message Admin Operations
   async getMessages(): Promise<ContactMessage[]> {
     try {

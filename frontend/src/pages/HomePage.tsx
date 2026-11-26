@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { portfolioApi } from '../services/api';
 import {
   Profile,
@@ -34,6 +35,7 @@ import {
 } from '../data/initialData';
 
 export const HomePage: React.FC = () => {
+  const navigate = useNavigate();
   const [profile, setProfile] = useState<Profile>(initialProfile);
   const [skills, setSkills] = useState<Skill[]>(initialSkills);
   const [projects, setProjects] = useState<Project[]>(initialProjects);
@@ -83,7 +85,17 @@ export const HomePage: React.FC = () => {
     };
 
     fetchData();
-  }, []);
+
+    // Hotkey listener: Ctrl+Shift+E or Cmd+Shift+E to open Portfolio Console
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+        e.preventDefault();
+        navigate('/admin');
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [navigate]);
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#080808] text-slate-900 dark:text-white selection:bg-[#F59E0B] selection:text-black transition-colors duration-300">

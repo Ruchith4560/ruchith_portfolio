@@ -19,7 +19,7 @@ export const initialProfile: Profile = {
   hackerrankUrl: "https://www.hackerrank.com/profile/24eg105q45",
   resumeUrl: "/assets/Ruchith_Macha_Resume.pdf",
   yearsOfExperienceText: "3rd Year",
-  projectsCompletedText: "19+ Repos",
+  projectsCompletedText: "20+ Repos",
   communityMembersText: "500+ Members"
 };
 
@@ -582,20 +582,35 @@ export const initialCodingProfiles: CodingProfile[] = [
     username: "macha_ruchith",
     profileUrl: "https://leetcode.com/u/macha_ruchith/",
     headline: "Active problem solver practicing Data Structures, Dynamic Programming, and Algorithms in Java & C++.",
-    badge: "Active Solver"
+    badge: "14 Solved",
+    stats: {
+      solved: 14,
+      easy: 3,
+      medium: 11,
+      hard: 0
+    }
   },
   {
     platform: "HackerRank",
     username: "24eg105q45",
     profileUrl: "https://www.hackerrank.com/profile/24eg105q45",
-    headline: "Verified programming problem solver across Java, C, and SQL domain tracks.",
-    badge: "Problem Solving"
+    headline: "Verified programming problem solver across C, Python, and problem-solving domain tracks.",
+    badge: "4★ C Language",
+    stats: {
+      stars: 4,
+      topBadge: "C Language",
+      points: 220,
+      solved: 15
+    }
   },
   {
     platform: "GitHub",
     username: "Ruchith4560",
     profileUrl: "https://github.com/Ruchith4560",
-    headline: "19+ public repositories showcasing full-stack systems, machine learning pipelines, and backend architectures.",
-    badge: "19+ Repos"
+    headline: "20+ public repositories showcasing full-stack systems, machine learning pipelines, and backend architectures.",
+    badge: "20+ Repos",
+    stats: {
+      repos: 20
+    }
   }
 ];

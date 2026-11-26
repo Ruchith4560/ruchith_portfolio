@@ -1,0 +1,53 @@
+name: Portfolio Autonomous Agent Sync
+
+on:
+  schedule:
+    # Runs everyday at 00:00 UTC (05:30 IST)
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions UI
+
+permissions:
+  contents: write
+
+jobs:
+  sync-portfolio:
+    name: Sync GitHub, LeetCode, and HackerRank Data
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Portfolio Agent Sync
+        run: |
+          python agent/portfolio_agent.py --sync
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Frontend Compilation
+        run: |
+          cd frontend
+          npm install
+          npm run build
+
+      - name: Commit and Push Updates
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add frontend/src/data/initialData.ts agent/
+          if git diff --staged --quiet; then
+            echo "No changes detected. Portfolio is already fully up to date."
+          else
+            git commit -m "chore(agent): auto-sync live stats from GitHub, LeetCode, and HackerRank [skip ci]"
+            git push origin main
+          fi

@@ -64,6 +64,42 @@ export const CodingProfiles: React.FC<CodingProfilesProps> = ({ profiles }) => {
                   <p className="text-sm text-slate-600 dark:text-[#A0A0A0] mt-3 leading-relaxed">
                     {profile.headline}
                   </p>
+
+                  {/* Dynamic Platform Stats Badge Chips */}
+                  {profile.stats && (
+                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1E1E1E] flex flex-wrap gap-2 font-mono text-[11px]">
+                      {profile.stats.solved !== undefined && (
+                        <span className="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-500 font-semibold border border-amber-500/20">
+                          ⚡ {profile.stats.solved} Solved
+                        </span>
+                      )}
+                      {profile.stats.medium !== undefined && profile.stats.medium > 0 && (
+                        <span className="px-2 py-1 rounded-md bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20">
+                          Med: {profile.stats.medium}
+                        </span>
+                      )}
+                      {profile.stats.easy !== undefined && profile.stats.easy > 0 && (
+                        <span className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          Easy: {profile.stats.easy}
+                        </span>
+                      )}
+                      {profile.stats.stars !== undefined && profile.stats.stars > 0 && (
+                        <span className="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-500 font-semibold border border-amber-500/20">
+                          ⭐ {profile.stats.stars}★ {profile.stats.topBadge || 'Ranked'}
+                        </span>
+                      )}
+                      {profile.stats.points !== undefined && profile.stats.points > 0 && (
+                        <span className="px-2 py-1 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                          {profile.stats.points} Pts
+                        </span>
+                      )}
+                      {profile.stats.repos !== undefined && (
+                        <span className="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-500 font-semibold border border-amber-500/20">
+                          📦 {profile.stats.repos} Repos
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-200 dark:border-[#292929]">

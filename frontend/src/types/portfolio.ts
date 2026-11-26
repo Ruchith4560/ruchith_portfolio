@@ -115,12 +115,25 @@ export interface Achievement {
   images: AchievementMedia[];
 }
 
+export interface CodingProfileStats {
+  solved?: number;
+  easy?: number;
+  medium?: number;
+  hard?: number;
+  ranking?: string | number;
+  stars?: number;
+  points?: number;
+  topBadge?: string;
+  repos?: number;
+}
+
 export interface CodingProfile {
   platform: 'LeetCode' | 'HackerRank' | 'GitHub' | 'CodeChef';
   username: string;
   profileUrl: string;
   headline: string;
   badge?: string;
+  stats?: CodingProfileStats;
 }
 
 export interface ContactMessage {

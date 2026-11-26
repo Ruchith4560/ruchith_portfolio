@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUp, Code, Github, Linkedin, Mail, Terminal } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUp, Code, Github, Linkedin, Mail, Terminal, Bot } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -20,10 +21,21 @@ export const Footer: React.FC = () => {
     <footer className="bg-white dark:bg-[#080808] text-slate-600 dark:text-[#A0A0A0] border-t border-slate-200 dark:border-[#292929] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col sm:flex-row items-center justify-between gap-6">
         
-        {/* Left: Copyright */}
-        <p className="text-xs sm:text-sm font-medium">
-          &copy; {currentYear} <span className="text-slate-900 dark:text-white font-semibold">Ruchith Macha</span>
-        </p>
+        {/* Left: Copyright & Agent Indicator */}
+        <div className="flex items-center space-x-3">
+          <p className="text-xs sm:text-sm font-medium">
+            &copy; {currentYear} <span className="text-slate-900 dark:text-white font-semibold">Ruchith Macha</span>
+          </p>
+          <span className="text-slate-300 dark:text-[#292929]">•</span>
+          <Link
+            to="/admin"
+            title="Portfolio Manager & Agent Console (Ctrl+Shift+E)"
+            className="inline-flex items-center space-x-1 text-[11px] font-mono text-slate-500 dark:text-[#777777] hover:text-[#F59E0B] transition-colors"
+          >
+            <Bot size={13} className="text-[#F59E0B]" />
+            <span>Agent Active</span>
+          </Link>
+        </div>
 
         {/* Center: 5 Rounded-Square Social Icons */}
         <div className="flex items-center gap-2.5">
