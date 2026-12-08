@@ -19,7 +19,7 @@ export const initialProfile: Profile = {
   hackerrankUrl: "https://www.hackerrank.com/profile/24eg105q45",
   resumeUrl: "/assets/Ruchith_Macha_Resume.pdf",
   yearsOfExperienceText: "3rd Year",
-  projectsCompletedText: "20+ Repos",
+  projectsCompletedText: "21+ Repos",
   communityMembersText: "500+ Members"
 };
 
@@ -582,10 +582,10 @@ export const initialCodingProfiles: CodingProfile[] = [
     username: "macha_ruchith",
     profileUrl: "https://leetcode.com/u/macha_ruchith/",
     headline: "Active problem solver practicing Data Structures, Dynamic Programming, and Algorithms in Java & C++.",
-    badge: "14 Solved",
+    badge: "16 Solved",
     stats: {
-      solved: 14,
-      easy: 3,
+      solved: 16,
+      easy: 5,
       medium: 11,
       hard: 0
     }
@@ -607,10 +607,10 @@ export const initialCodingProfiles: CodingProfile[] = [
     platform: "GitHub",
     username: "Ruchith4560",
     profileUrl: "https://github.com/Ruchith4560",
-    headline: "20+ public repositories showcasing full-stack systems, machine learning pipelines, and backend architectures.",
-    badge: "20+ Repos",
+    headline: "21+ public repositories showcasing full-stack systems, machine learning pipelines, and backend architectures.",
+    badge: "21+ Repos",
     stats: {
-      repos: 20
+      repos: 21
     }
   }
 ];
