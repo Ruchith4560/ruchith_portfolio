@@ -582,12 +582,12 @@ export const initialCodingProfiles: CodingProfile[] = [
     username: "macha_ruchith",
     profileUrl: "https://leetcode.com/u/macha_ruchith/",
     headline: "Active problem solver practicing Data Structures, Dynamic Programming, and Algorithms in Java & C++.",
-    badge: "16 Solved",
+    badge: "17 Solved",
     stats: {
-      solved: 16,
+      solved: 17,
       easy: 5,
       medium: 11,
-      hard: 0
+      hard: 1
     }
   },
   {
@@ -599,7 +599,7 @@ export const initialCodingProfiles: CodingProfile[] = [
     stats: {
       stars: 4,
       topBadge: "C Language",
-      points: 220,
+      points: 300,
       solved: 15
     }
   },
