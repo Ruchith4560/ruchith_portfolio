@@ -19,7 +19,7 @@ export const initialProfile: Profile = {
   hackerrankUrl: "https://www.hackerrank.com/profile/24eg105q45",
   resumeUrl: "/assets/Ruchith_Macha_Resume.pdf",
   yearsOfExperienceText: "3rd Year",
-  projectsCompletedText: "24+ Repos",
+  projectsCompletedText: "20+ Repos",
   communityMembersText: "500+ Members"
 };
 
@@ -607,10 +607,10 @@ export const initialCodingProfiles: CodingProfile[] = [
     platform: "GitHub",
     username: "Ruchith4560",
     profileUrl: "https://github.com/Ruchith4560",
-    headline: "24+ public repositories showcasing full-stack systems, machine learning pipelines, and backend architectures.",
-    badge: "24+ Repos",
+    headline: "20+ public repositories showcasing full-stack systems, machine learning pipelines, and backend architectures.",
+    badge: "20+ Repos",
     stats: {
-      repos: 24
+      repos: 20
     }
   }
 ];
